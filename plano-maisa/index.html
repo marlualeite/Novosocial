@@ -224,7 +224,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 <footer class="wrap">
   <p class="assina">Com carinho, Lua</p>
   <p class="dados">Nutricionista · CRN/DF 16507 · @lualeitenutri</p>
-  <p class="cred">Plano individual da Maísa. Fotos ilustrativas (Pexels): o prato da foto pode ter ingredientes que não estão no seu plano. Vale sempre a lista do cartão.</p>
+  <p class="cred">Plano individual da Maísa. Fotos ilustrativas (Pexels; foto do cuscuz: André Koehne, CC BY-SA 4.0, via Wikimedia Commons): o prato da foto pode ter ingredientes que não estão no seu plano. Vale sempre a lista do cartão.</p>
 </footer>
 
 <script>
@@ -275,7 +275,7 @@ const MEALS=[
  ]}
 ];
 
-const PHOTO={"cafe-1":29893443,"cafe-2":34314361,"shake-1":5946800,"shake-2":103566,"almoco-1":21822134,"almoco-2":5446516,"lanche-1":907142,"lanche-2":8743831,"jantar-1":28247014,"jantar-2":6718705,"ceia-1":8805122,"ceia-2":7715698};
+const PHOTO={"cafe-1":29893443,"cafe-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","shake-1":5946800,"shake-2":103566,"almoco-1":21822134,"almoco-2":5446516,"lanche-1":907142,"lanche-2":8743831,"jantar-1":28247014,"jantar-2":6718705,"ceia-1":8805122,"ceia-2":7715698};
 const PX=id=>typeof id==="string"?id:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
 const src=k=>`fotos/${k}.jpg`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

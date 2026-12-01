@@ -5,7 +5,7 @@ Envie aqui uma foto por opção, em .jpg, com o nome exato da tabela. A foto des
 | Arquivo | Opção | Hoje |
 |---|---|---|
 | cafe-1.jpg | Pão com queijo e mel | Pexels |
-| cafe-2.jpg | Cuscuz com ovos | Pexels |
+| cafe-2.jpg | Cuscuz com ovos | Wikimedia |
 | shake-1.jpg | Shake de banana | Pexels |
 | shake-2.jpg | Shake de morango | Pexels |
 | almoco-1.jpg | Prato pequeno | Pexels |
