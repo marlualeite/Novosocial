@@ -170,7 +170,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <p class="crn">CRN/DF 16507 · Nutrição para Mentes Diversas</p>
   <span class="eyebrow">Plano alimentar</span>
   <h1>Plano visual da <em>Maísa</em></h1>
-  <p class="sub">Em cada refeição, escolha a opção 1 ou a opção 2. As duas valem o mesmo. Pode repetir a mesma opção vários dias seguidos. Logo abaixo de cada refeição estão as trocas.</p>
+  <p class="sub">Em cada refeição, escolha uma das opções. Dentro da mesma refeição, todas valem o mesmo. Pode repetir a mesma opção vários dias seguidos. Logo abaixo de cada refeição estão as trocas.</p>
   <span class="novo">Atualizado em 01/12: fase de recuperação</span>
   <div class="legend" id="legend" aria-label="Cores dos grupos de alimento"></div>
 </header>
@@ -192,14 +192,13 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 <div id="meals"></div>
 
 <section class="block wrap" id="dia">
-  <div class="sec"><span class="num">08</span><h2>O seu dia</h2></div>
+  <div class="sec"><span class="num">07</span><h2>O seu dia</h2></div>
   <p class="lead">O Atenta tira a fome por algumas horas. Por isso, a regra é: comer bem antes do remédio e de novo quando o efeito passa.</p>
   <ul class="day">
-    <li><b>7h</b><span>Café da manhã</span><small>Antes do Atenta, enquanto ainda tem fome. Com a glutamina.</small></li>
+    <li><b>7h</b><span>Café da manhã</span><small>A única refeição da manhã. Antes do Atenta, enquanto ainda tem fome. Com a glutamina.</small></li>
     <li><b>Depois do café</b><span>Atenta</span><small>Tome no horário que o seu médico orientou.</small></li>
-    <li><b>10h</b><span>Shake da manhã</span><small>Mesmo sem fome. Beber é mais fácil que mastigar. Com a creatina.</small></li>
     <li><b>12h30</b><span>Almoço</span><small>Pode ser pequeno. Sem vontade de prato? Faça o shake do almoço.</small></li>
-    <li><b>16h</b><span>Lanche</span><small>O seu bolo ou pão com café, agora com proteína junto.</small></li>
+    <li><b>16h</b><span>Lanche</span><small>Com o whey e a creatina. Sem fome? Faça o shake.</small></li>
     <li><b>19h30</b><span>Jantar</span><small>A fome costuma voltar aqui. É a refeição para comer com calma.</small></li>
     <li><b>21h30</b><span>Ceia</span><small>O seu queijo com mel, com proteína junto.</small></li>
     <li><b>O dia todo</b><span>Água</span><small>Uma garrafa de 1 litro de manhã e outra à tarde.</small></li>
@@ -207,7 +206,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 </section>
 
 <section class="block wrap" id="lembretes">
-  <div class="sec"><span class="num">09</span><h2>Para lembrar</h2></div>
+  <div class="sec"><span class="num">08</span><h2>Para lembrar</h2></div>
   <div class="rules">
     <div class="rule go"><h3>Proteína em toda refeição</h3><p>Pão, bolo e cuscuz podem continuar. A regra é colocar uma proteína junto: ovo, queijo, frango, carne ou whey.</p></div>
     <div class="rule go"><h3>Sem fome? Shake</h3><p>Em qualquer refeição em que a comida não descer, troque pelo shake de whey. Não fique sem comer.</p></div>
@@ -234,9 +233,8 @@ const G={prot:["Proteína","--g-prot"],carb:["Carboidrato","--g-carb"],leg:["Leg
 /* Suplementos: [id, horário (grupo), nome · dose, como tomar] */
 const SUP=[
  ["glutamina","7h · no café da manhã","Glutamina · 5 g","1 colher-medida (5 g) em 1 copo de água fria ou no café com leite morno. Nunca em líquido quente."],
- ["whey1","10h · shake da manhã","Whey isolado · 30 g","1 medida e meia (30 g) no shake da manhã. Sabor baunilha ou chocolate, o que você mais gostar."],
- ["creatina","10h · shake da manhã","Creatina · 3 g","1 medida (3 g) misturada no mesmo shake. Todos os dias, inclusive fim de semana."],
- ["whey2","16h · no lanche","Whey isolado · 15 g","Meia medida e um pouco (15 g) no café com leite do lanche, ou 1 colher no iogurte da ceia."]
+ ["whey","16h · no lanche","Whey isolado · 30 g","No shake do lanche (opção 3). Se fez o shake no café da manhã, já conta. Nos outros lanches, 15 g no café com leite + 15 g no iogurte da ceia."],
+ ["creatina","16h · no lanche","Creatina · 3 g","1 medida (3 g) no shake ou em 1 copo de água. Todos os dias, inclusive fim de semana."]
 ];
 
 /* Trocas por grupo */
@@ -249,21 +247,19 @@ const SW={
 };
 
 const MEALS=[
- {id:"cafe",name:"Café da manhã",short:"Café",time:"7h",sw:["carb","prot","liq"],note:"Coma antes do Atenta, enquanto a fome ainda está aqui. Tome a glutamina junto.",opts:[
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"7h",sw:["carb","prot","liq","fruta"],note:"A única refeição da manhã. Coma antes do Atenta, enquanto a fome ainda está aqui. Tome a glutamina junto.",opts:[
   {t:"Pão com queijo e mel",i:[["carb","Pão de forma","2 fatias · 50 g"],["prot","Queijo muçarela sem lactose","2 fatias · 30 g"],["prot","Ovo mexido","1 unidade · 50 g"],["carb","Mel","1 col. chá · 7 g"],["liq","Café com leite sem lactose","1 xícara · 100 ml de leite"]],tip:"O seu queijo com mel virou café da manhã, com um ovo para somar proteína."},
-  {t:"Cuscuz com ovos",i:[["carb","Cuscuz de milho","1 pedaço médio · 100 g"],["prot","Ovos mexidos ou cozidos","2 unidades · 100 g"],["prot","Queijo muçarela sem lactose","1 fatia · 15 g"],["liq","Café com leite sem lactose","1 xícara · 100 ml de leite"]],tip:"Pode cozinhar os ovos na noite anterior."}
- ]},
- {id:"shake",name:"Shake da manhã",short:"Shake",time:"10h",sw:["fruta","gord","liq"],note:"O seu principal suplemento. Beba mesmo sem fome: líquido desce mais fácil. A creatina vai aqui.",opts:[
-  {t:"Shake de banana",glass:1,i:[["liq","Leite sem lactose","1 copo · 200 ml"],["prot","Whey isolado","1½ medida · 30 g"],["fruta","Banana","1 média · 65 g"],["carb","Aveia em flocos","2 col. sopa · 20 g"]],tip:"Bata no liquidificador ou numa coqueteleira. A creatina entra no mesmo copo."},
-  {t:"Shake de morango",glass:1,i:[["liq","Leite sem lactose","1 copo · 200 ml"],["prot","Whey isolado","1½ medida · 30 g"],["fruta","Morango congelado","7 unidades · 85 g"],["gord","Pasta de amendoim","1 col. sopa · 15 g"]],tip:"Morango congelado deixa o shake geladinho, com textura de milkshake."}
+  {t:"Cuscuz com ovos",i:[["carb","Cuscuz de milho","1 pedaço médio · 100 g"],["prot","Ovos mexidos ou cozidos","2 unidades · 100 g"],["prot","Queijo muçarela sem lactose","1 fatia · 15 g"],["liq","Café com leite sem lactose","1 xícara · 100 ml de leite"]],tip:"Pode cozinhar os ovos na noite anterior."},
+  {t:"Shake de banana",glass:1,i:[["liq","Leite sem lactose","1 copo · 200 ml"],["prot","Whey isolado","1½ medida · 30 g"],["fruta","Banana","1 média · 65 g"],["carb","Aveia em flocos","2 col. sopa · 20 g"]],tip:"Para os dias sem fome ou com pressa: fica pronto em 1 minuto. Se fizer este, o whey do dia já está feito."}
  ]},
  {id:"almoco",name:"Almoço",short:"Almoço",time:"12h30",sw:["prot","carb"],note:"Pode ser um prato pequeno. Se não descer nada, faça mais um shake no lugar.",opts:[
   {t:"Prato pequeno",i:[["carb","Arroz","4 col. sopa · 100 g"],["prot","Feijão","1 concha pequena · 80 g"],["prot","Frango ou carne","1 filé pequeno · 100 g"],["leg","Cenoura ou pepino em palitos","5 palitos · 50 g"],["gord","Azeite","1 col. chá · 4 ml"]],tip:"Cada alimento separado no prato, se você preferir assim."},
   {t:"Sanduíche quente",i:[["carb","Pão francês","1 unidade · 50 g"],["prot","Frango desfiado","3 col. sopa cheias · 60 g"],["prot","Queijo muçarela sem lactose","2 fatias · 30 g"],["fruta","Fruta","1 porção"]],tip:"Para o dia corrido. Dá para levar na marmita."}
  ]},
- {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"16h",sw:["carb","prot","fruta"],note:"O seu bolo ou pão com café continuam. Agora, com proteína no café.",opts:[
+ {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"16h",sw:["carb","prot","fruta","gord"],note:"Aqui entram o whey e a creatina. O seu bolo ou pão com café continuam, agora com proteína junto.",opts:[
   {t:"Bolo com café proteico",i:[["carb","Bolo simples, sem cobertura","1 fatia pequena · 50 g"],["liq","Café com leite sem lactose","1 xícara · 150 ml de leite"],["prot","Whey isolado no café","¾ medida · 15 g"]],tip:"Misture o whey no leite antes de juntar o café. Leite morno, não fervendo, para não empelotar."},
-  {t:"Queijo com mel e fruta",i:[["prot","Queijo coalho ou muçarela sem lactose","1 espeto ou 3 fatias · 50 g"],["carb","Mel","1 col. chá · 7 g"],["fruta","Fruta","1 porção"],["liq","Café com leite sem lactose e whey","1 xícara · 15 g de whey"]],tip:"Queijo coalho grelhado com um fio de mel fica crocante por fora."}
+  {t:"Queijo com mel e fruta",i:[["prot","Queijo coalho ou muçarela sem lactose","1 espeto ou 3 fatias · 50 g"],["carb","Mel","1 col. chá · 7 g"],["fruta","Fruta","1 porção"],["liq","Café com leite sem lactose e whey","1 xícara · 15 g de whey"]],tip:"Queijo coalho grelhado com um fio de mel fica crocante por fora."},
+  {t:"Shake de morango",glass:1,i:[["liq","Leite sem lactose","1 copo · 200 ml"],["prot","Whey isolado","1½ medida · 30 g"],["fruta","Morango congelado","7 unidades · 85 g"],["gord","Pasta de amendoim","1 col. sopa · 15 g"]],tip:"A creatina entra no mesmo copo. Morango congelado deixa com textura de milkshake."}
  ]},
  {id:"jantar",name:"Jantar",short:"Jantar",time:"19h30",sw:["prot","carb"],note:"O efeito do Atenta já passou e a fome volta. É a refeição para comer com calma.",opts:[
   {t:"Arroz, feijão e carne",i:[["carb","Arroz","5 col. sopa · 125 g"],["prot","Feijão","1 concha · 100 g"],["prot","Carne, frango ou 2 ovos","1 bife · 100 g"],["leg","Legume que você aceita","2 col. sopa · 40 g"],["gord","Azeite","1 col. chá · 4 ml"]]},
@@ -275,7 +271,7 @@ const MEALS=[
  ]}
 ];
 
-const PHOTO={"cafe-1":29893443,"cafe-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","shake-1":5946800,"shake-2":103566,"almoco-1":21822134,"almoco-2":5446516,"lanche-1":907142,"lanche-2":8743831,"jantar-1":28247014,"jantar-2":6718705,"ceia-1":8805122,"ceia-2":7715698};
+const PHOTO={"cafe-1":29893443,"cafe-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","cafe-3":5946800,"lanche-3":103566,"almoco-1":21822134,"almoco-2":5446516,"lanche-1":907142,"lanche-2":8743831,"jantar-1":28247014,"jantar-2":6718705,"ceia-1":8805122,"ceia-2":7715698};
 const PX=id=>typeof id==="string"?id:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
 const src=k=>`fotos/${k}.jpg`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

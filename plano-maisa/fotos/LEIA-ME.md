@@ -6,12 +6,12 @@ Envie aqui uma foto por opção, em .jpg, com o nome exato da tabela. A foto des
 |---|---|---|
 | cafe-1.jpg | Pão com queijo e mel | Pexels |
 | cafe-2.jpg | Cuscuz com ovos | Wikimedia |
-| shake-1.jpg | Shake de banana | Pexels |
-| shake-2.jpg | Shake de morango | Pexels |
+| cafe-3.jpg | Shake de banana | Pexels |
 | almoco-1.jpg | Prato pequeno | Pexels |
 | almoco-2.jpg | Sanduíche quente | Pexels |
 | lanche-1.jpg | Bolo com café proteico | Pexels |
 | lanche-2.jpg | Queijo com mel e fruta | Pexels |
+| lanche-3.jpg | Shake de morango | Pexels |
 | jantar-1.jpg | Arroz, feijão e carne | Pexels |
 | jantar-2.jpg | Macarrão com frango e queijo | Pexels |
 | ceia-1.jpg | Iogurte com whey e mel | Pexels |
