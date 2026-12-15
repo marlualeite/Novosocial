@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seus exames, Valéria · Lua Leite</title>
+<meta name="theme-color" content="#FAF6F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* Página viva de exames · design system Lua Leite v2.0
+   Uma coluna, leitura no celular. Exames separados pela data da coleta e da análise. */
+:root{color-scheme:light;
+  --terra:#C4845A;--terra-light:#D9A07E;--terra-muted:#EDD5C2;--terra-texto:#9A5F38;
+  --sage:#8A9E7F;--sage-muted:#DAE5D5;--sage-texto:#5E7354;
+  --creme:#FAF6F0;--ink:#2C2420;--ink-soft:#5C4F48;--ink-muted:#9C8E86;--line:#EADFD3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--creme);color:var(--ink-soft);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--ink);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,9vw,50px)}
+h2{font-size:clamp(28px,7vw,36px)}
+h3{font-size:22px}
+h1 em,h2 em{font-style:italic;color:var(--terra)}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--terra-texto);font-weight:600}
+.small{font-size:14px}.muted{color:var(--ink-muted)}
+
+/* topo */
+.top{background:var(--terra-muted);padding:22px 0 30px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#E6C7AE;opacity:.55;right:-120px;top:-150px}
+.top .wrap{position:relative;z-index:1}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{width:150px;display:block}
+.brand span{font-size:12px;color:var(--ink-soft);text-align:right;line-height:1.4}
+.top h1{margin-top:22px}
+.top p.lead{margin-top:10px;font-size:17px;max-width:560px}
+.ficha{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px}
+.ficha b{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--terra-texto);font-weight:600}
+
+/* navegação */
+.nav{position:sticky;top:0;z-index:5;background:rgba(250,246,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a.on{background:var(--terra);border-color:var(--terra);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+
+section{padding:38px 0 6px}
+section > h2{margin:6px 0 10px}
+section > p.lead{margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px;margin:14px 0;box-shadow:0 6px 18px -14px rgba(120,80,40,.4)}
+.two{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.mini{border-radius:12px;padding:16px 18px}
+.mini.t{background:var(--terra-muted)}.mini.s{background:var(--sage-muted)}
+.mini h3{font-size:21px;margin-bottom:6px}
+.mini ul{margin:0;padding-left:18px;font-size:15px}.mini li{margin:4px 0}
+.mini b{color:var(--ink)}
+
+/* linha do tempo por data */
+.data{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.data .dot{flex:none;width:44px;height:44px;border-radius:50%;background:var(--terra);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-weight:600}
+.data .dot small{font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.data.old .dot{background:var(--sage)}
+.datas{font-size:14px;color:var(--ink-muted)}
+.datas b{color:var(--ink-soft);font-weight:600}
+
+/* exames */
+.ex{list-style:none;margin:10px 0 0;padding:0}
+.ex li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.ex .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ex .nm{font-weight:600;color:var(--ink);font-size:15px}
+.ex .nm small{display:block;font-weight:400;color:var(--ink-muted);font-size:12.5px}
+.ex .val{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);white-space:nowrap;line-height:1}
+.ex .val span{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--ink-muted)}
+.ex .mid{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ex p{font-size:14.5px;margin-top:4px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.alto{background:var(--terra-muted);color:var(--terra-texto)}
+.ok{background:var(--sage-muted);color:var(--sage-texto)}
+.lim{background:#F1E6DA;color:var(--ink-soft)}
+.ref{font-size:12.5px;color:var(--ink-muted)}
+details.grp{margin-top:10px}
+details.grp summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--sage-muted);border-radius:12px;font-weight:600;color:var(--sage-texto);min-height:48px}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::after{content:"+";font-size:22px;line-height:1}
+details.grp[open] summary::after{content:"–"}
+
+/* peças */
+.peca{display:flex;gap:14px;margin:16px 0}
+.peca .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--terra);color:#fff;font-family:'Cormorant Garamond',serif;font-size:20px;display:flex;align-items:center;justify-content:center}
+.peca h3{margin-bottom:4px}
+.peca p{font-size:15.5px;margin-top:6px}
+.peca b{color:var(--ink)}
+.aviso{border-left:3px solid var(--terra);background:#fff;border-radius:0 12px 12px 0;padding:14px 16px;margin:18px 0;box-shadow:0 0 0 1px var(--terra-muted) inset;font-size:15.5px}
+.aviso b{color:var(--terra-texto)}
+
+/* plano */
+.food h3{display:flex;align-items:center;gap:8px;font-size:21px;margin-bottom:6px}
+.food ul{margin:0;padding-left:18px;font-size:15px}.food li{margin:4px 0}
+.supl{display:grid;gap:8px;margin-top:10px}
+.supl div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.supl b{display:block;color:var(--ink)}
+
+/* passos com marcação salva */
+.check{list-style:none;padding:0;margin:10px 0 0}
+.check label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:8px 0;cursor:pointer;font-size:15.5px;min-height:48px}
+.check input{width:22px;height:22px;accent-color:var(--terra);flex:none;margin-top:1px}
+.check label:has(input:checked){background:var(--sage-muted);border-color:var(--sage-muted)}
+.check label:has(input:checked) span{text-decoration:line-through;color:var(--ink-muted)}
+
+/* orçamento */
+.planos{display:grid;gap:12px;grid-template-columns:1fr;margin-top:14px}
+@media(min-width:620px){.planos{grid-template-columns:1fr 1fr 1fr}}
+.plano{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;position:relative}
+.plano.dest{background:var(--terra-muted);border-color:var(--terra)}
+.plano .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--terra);color:#fff;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;padding:3px 12px;border-radius:99px;font-weight:600;white-space:nowrap}
+.plano .pn{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-muted);font-weight:600}
+.plano .pv{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--ink);line-height:1.1;margin:4px 0}
+.plano .pd{font-size:14px}
+.pix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:8px}
+.pix code{font:600 18px/1 'DM Mono',ui-monospace,monospace;letter-spacing:1px;color:var(--terra-texto);background:var(--creme);padding:10px 12px;border-radius:6px}
+.btn{appearance:none;border:0;border-radius:99px;background:var(--terra);color:#fff;font:600 15px 'DM Sans',sans-serif;padding:0 20px;min-height:46px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+
+footer{margin-top:40px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-muted)}
+footer .logo{width:120px;margin-bottom:10px}
+.assina{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);margin-top:6px}
+@media print{.nav,.btn{display:none}body{background:#fff}.card,.ex li,.plano{box-shadow:none}details.grp{display:block}details.grp>*{display:block}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="Lua Leite Nutricionista">
+      <span>Nutricionista · CRN/DF 16507<br>@lualeitenutri</span>
+    </div>
+    <p class="eyebrow" style="margin-top:22px">Seus exames</p>
+    <h1>Valéria, seus exames <em>explicados</em></h1>
+    <p class="lead">Aqui ficam todos os seus exames, separados pela data em que foram feitos e analisados. Quando chegarem exames novos, eles entram aqui também, e você acompanha a sua evolução num lugar só.</p>
+    <div class="ficha">
+      <div><b>Paciente</b>Valéria Almeida Rodrigues</div>
+      <div><b>Idade</b>53 anos</div>
+      <div><b>Última atualização</b>15/12/2026</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap" id="nav">
+    <a href="#resumo">Resumo</a><a href="#dez">Dezembro</a><a href="#nov">Novembro</a><a href="#juntos">Juntando tudo</a><a href="#plano">O que fazer</a><a href="#passos">Próximos passos</a><a href="#acompanhamento">Acompanhamento</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- RESUMO -->
+  <section id="resumo">
+    <p class="eyebrow">Em 1 minuto</p>
+    <h2>O retrato de <em>agora</em></h2>
+    <div class="two">
+      <div class="mini t">
+        <h3>O que pede cuidado</h3>
+        <ul>
+          <li><b>Gordura no sangue:</b> colesterol, triglicerídeos e ApoB altos</li>
+          <li><b>Inflamação silenciosa:</b> PCR alta</li>
+          <li><b>Açúcar:</b> fase de pré-diabetes e insulina trabalhando dobrado</li>
+          <li><b>Fígado</b> um pouco sobrecarregado</li>
+          <li><b>Vitamina D</b> baixa</li>
+        </ul>
+      </div>
+      <div class="mini s">
+        <h3>O que está bem</h3>
+        <ul>
+          <li><b>Tireoide</b> funcionando muito bem</li>
+          <li><b>Ferro e sangue:</b> sem anemia, estoque ótimo</li>
+          <li><b>Rins e urina</b> normais</li>
+          <li><b>Vitaminas A, B12 e C e magnésio</b> bons</li>
+          <li><b>Lipoproteína (a) baixa:</b> ótima notícia para o coração</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:14px">A boa notícia: <b>quase tudo o que está alterado melhora muito com alimentação, movimento e sono.</b> Você está começando a cuidar disso na hora certa.</p>
+  </section>
+
+  <!-- DEZEMBRO -->
+  <section id="dez">
+    <div class="data"><div class="dot">08<small>dez</small></div>
+      <div><h2 style="font-size:30px">Exames de <em>dezembro</em></h2>
+      <p class="datas">Coleta <b>08/12/2026</b> · Analisados em <b>15/12/2026</b> · Lab. Santa Maria (Hermes Pardini)</p></div>
+    </div>
+    <p style="margin-top:10px">Estes são os exames que faltavam. Eles completaram o quadro.</p>
+
+    <ul class="ex">
+      <li><div class="row"><div class="nm">Apolipoproteína B<small>quantas partículas de gordura podem grudar nas veias</small></div><div class="val">146 <span>mg/dL</span></div></div>
+        <div class="mid"><span class="pill alto">Alta</span><span class="ref">ideal abaixo de 100</span></div>
+        <p>Confirma que o colesterol precisa de atenção.</p></li>
+      <li><div class="row"><div class="nm">PCR ultrassensível<small>inflamação</small></div><div class="val">4,67 <span>mg/L</span></div></div>
+        <div class="mid"><span class="pill alto">Alta</span><span class="ref">ideal abaixo de 2</span></div>
+        <p>Mostra uma inflamação silenciosa, que pesa no coração.</p></li>
+      <li><div class="row"><div class="nm">Vitamina D</div><div class="val">18,9 <span>ng/mL</span></div></div>
+        <div class="mid"><span class="pill alto">Baixa</span><span class="ref">ideal 30 a 60</span></div>
+        <p>Abaixo de 20 já é falta. Ela protege os ossos, a imunidade e ajuda a insulina.</p></li>
+      <li><div class="row"><div class="nm">Insulina de jejum</div><div class="val">16,3 <span>µUI/mL</span></div></div>
+        <div class="mid"><span class="pill lim">Atenção</span><span class="ref">referência 2 a 25 · ideal abaixo de 10</span></div>
+        <p>O corpo está fazendo força para segurar o açúcar.</p></li>
+      <li><div class="row"><div class="nm">Ácido úrico</div><div class="val">5,7 <span>mg/dL</span></div></div>
+        <div class="mid"><span class="pill lim">No limite</span><span class="ref">2,5 a 6,2</span></div>
+        <p>Perto do teto. Costuma subir junto com a insulina alta.</p></li>
+      <li><div class="row"><div class="nm">Gama-GT<small>fígado</small></div><div class="val">35 <span>U/L</span></div></div>
+        <div class="mid"><span class="pill lim">No limite</span><span class="ref">abaixo de 38</span></div>
+        <p>Normal, mas perto do limite. Pede cuidado com o fígado.</p></li>
+      <li><div class="row"><div class="nm">FSH · LH · Estradiol<small>hormônios</small></div><div class="val">26,3 · 32 · 114</div></div>
+        <div class="mid"><span class="pill lim">Transição</span></div>
+        <p>Seu corpo está na transição para a menopausa: os hormônios sobem e descem nessa fase.</p></li>
+    </ul>
+
+    <details class="grp">
+      <summary>Exames de dezembro que vieram bons</summary>
+      <ul class="ex">
+        <li><div class="row"><div class="nm">TSH · T4 livre · Anti-TPO<small>tireoide</small></div><div class="val">1,46 · 0,97 · 0,62</div></div><div class="mid"><span class="pill ok">Ótimo</span></div><p>Sua tireoide está funcionando muito bem.</p></li>
+        <li><div class="row"><div class="nm">Ferro · Ferritina · Saturação</div><div class="val">105 · 83,8 · 30%</div></div><div class="mid"><span class="pill ok">Ótimo</span></div><p>Ferro e estoque de ferro em ótimo nível.</p></li>
+        <li><div class="row"><div class="nm">Lipoproteína (a)</div><div class="val">10 <span>mg/dL</span></div></div><div class="mid"><span class="pill ok">Ótimo</span><span class="ref">abaixo de 30</span></div><p>É um risco que vem da genética, e o seu é baixo.</p></li>
+        <li><div class="row"><div class="nm">Vitamina B12</div><div class="val">472 <span>pg/mL</span></div></div><div class="mid"><span class="pill ok">Bom</span><span class="ref">181 a 906</span></div></li>
+        <li><div class="row"><div class="nm">Vitamina A · Vitamina C</div><div class="val">0,42 · 0,95</div></div><div class="mid"><span class="pill ok">Bom</span></div></li>
+        <li><div class="row"><div class="nm">Magnésio</div><div class="val">2,3 <span>mg/dL</span></div></div><div class="mid"><span class="pill ok">Bom</span><span class="ref">1,6 a 2,6</span></div></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- NOVEMBRO -->
+  <section id="nov">
+    <div class="data old"><div class="dot">05<small>nov</small></div>
+      <div><h2 style="font-size:30px">Exames de <em>novembro</em></h2>
+      <p class="datas">Coleta <b>05/11/2026</b> · Analisados em <b>03/12/2026</b> · Lab. Regional do Guará (SES-DF)</p></div>
+    </div>
+    <p style="margin-top:10px">Foi com estes exames que a gente começou.</p>
+
+    <ul class="ex">
+      <li><div class="row"><div class="nm">Colesterol total</div><div class="val">279 <span>mg/dL</span></div></div><div class="mid"><span class="pill alto">Alto</span><span class="ref">abaixo de 190</span></div></li>
+      <li><div class="row"><div class="nm">LDL<small>colesterol "ruim"</small></div><div class="val">187 <span>mg/dL</span></div></div><div class="mid"><span class="pill alto">Alto</span><span class="ref">abaixo de 130*</span></div><p>É o que pode grudar nas veias.</p></li>
+      <li><div class="row"><div class="nm">HDL<small>colesterol "bom"</small></div><div class="val">35 <span>mg/dL</span></div></div><div class="mid"><span class="pill alto">Baixo</span><span class="ref">acima de 50 (mulher)</span></div><p>É o que "limpa" as veias. Hoje ele faz pouco esse trabalho.</p></li>
+      <li><div class="row"><div class="nm">Triglicerídeos</div><div class="val">285 <span>mg/dL</span></div></div><div class="mid"><span class="pill alto">Alto</span><span class="ref">abaixo de 150</span></div><p>Gordura que sobe com açúcar, farinha branca e álcool.</p></li>
+      <li><div class="row"><div class="nm">Glicose em jejum</div><div class="val">104 <span>mg/dL</span></div></div><div class="mid"><span class="pill alto">Um pouco alta</span><span class="ref">74 a 99</span></div></li>
+      <li><div class="row"><div class="nm">Hemoglobina glicada<small>média do açúcar em 3 meses</small></div><div class="val">6,0%</div></div><div class="mid"><span class="pill alto">Pré-diabetes</span><span class="ref">abaixo de 5,7%</span></div><p>Um sinal de alerta, e dá para voltar atrás.</p></li>
+      <li><div class="row"><div class="nm">TGP<small>fígado</small></div><div class="val">59 <span>U/L</span></div></div><div class="mid"><span class="pill alto">Um pouco alta</span><span class="ref">até 55</span></div></li>
+      <li><div class="row"><div class="nm">TGO<small>fígado</small></div><div class="val">33 <span>U/L</span></div></div><div class="mid"><span class="pill lim">No limite</span><span class="ref">até 34</span></div></li>
+    </ul>
+    <p class="ref" style="margin-top:6px">*A meta de LDL pode ser ainda mais baixa. Quem define é o seu médico.</p>
+
+    <details class="grp">
+      <summary>Exames de novembro que vieram bons</summary>
+      <ul class="ex">
+        <li><div class="row"><div class="nm">Hemograma</div><div class="val">normal</div></div><div class="mid"><span class="pill ok">Bom</span></div><p>Hemoglobina 13,7: sem anemia. Defesas e plaquetas normais.</p></li>
+        <li><div class="row"><div class="nm">Creatinina<small>rins</small></div><div class="val">0,64</div></div><div class="mid"><span class="pill ok">Ótimo</span></div><p>Seus rins filtram muito bem.</p></li>
+        <li><div class="row"><div class="nm">Sódio · Potássio</div><div class="val">136 · 4,3</div></div><div class="mid"><span class="pill ok">Bom</span></div></li>
+        <li><div class="row"><div class="nm">Urina (EAS)</div><div class="val">normal</div></div><div class="mid"><span class="pill ok">Bom</span></div></li>
+        <li><div class="row"><div class="nm">Sangue oculto nas fezes</div><div class="val">negativo</div></div><div class="mid"><span class="pill ok">Bom</span></div></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- JUNTOS -->
+  <section id="juntos">
+    <p class="eyebrow">Juntando novembro e dezembro</p>
+    <h2>O que os exames <em>contam juntos</em></h2>
+
+    <div class="peca"><div class="n">1</div><div>
+      <h3>O coração é a prioridade</h3>
+      <p>LDL 187, ApoB 146 e PCR 4,67: tem bastante gordura circulando e uma inflamação silenciosa. É isso que, com o tempo, pesa nas veias.</p>
+      <p>A sua <b>Lipoproteína (a) é baixa</b>, e ela vem da genética. Então boa parte desse risco vem da alimentação, do metabolismo e da fase da vida. <b>E isso a gente consegue mudar.</b></p>
+    </div></div>
+
+    <div class="peca"><div class="n">2</div><div>
+      <h3>O corpo está com dificuldade de usar o açúcar</h3>
+      <p>Triglicerídeos altos, HDL baixo, glicada 6,0% e insulina 16,3: tudo aponta para <b>resistência à insulina</b>. A insulina é a "chave" que leva o açúcar para dentro das células. Quando ela não funciona bem, o açúcar fica no sangue e vira gordura com mais facilidade.</p>
+    </div></div>
+
+    <div class="peca"><div class="n">3</div><div>
+      <h3>O fígado pede cuidado</h3>
+      <p>A TGP alta em novembro e a Gama-GT no limite em dezembro reforçam a suspeita de <b>gordura no fígado</b>. Não dói e não dá sintoma. O ultrassom de abdome vai confirmar.</p>
+    </div></div>
+
+    <div class="peca"><div class="n">4</div><div>
+      <h3>A transição para a menopausa faz parte da história</h3>
+      <p>Com os hormônios oscilando, o corpo guarda mais gordura na barriga, o colesterol sobe e a insulina funciona pior. <b>Não é culpa sua.</b> E a vitamina D baixa (18,9) pede reposição, porque nessa fase ela protege os ossos.</p>
+    </div></div>
+
+    <div class="aviso"><b>Importante:</b> mostre estes exames ao seu médico. O LDL, a ApoB e a PCR altos, junto com a glicada de 6,0%, precisam da avaliação dele para ver se você também precisa de remédio. Se você já toma algum, nunca pare sem falar com ele.</div>
+  </section>
+
+  <!-- PLANO -->
+  <section id="plano">
+    <p class="eyebrow">O que vamos fazer juntas</p>
+    <h2>Pequenos passos, <em>grandes mudanças</em></h2>
+    <p class="lead">Comece pelo que for mais fácil para você. Na consulta, a gente monta o seu plano completo.</p>
+
+    <div class="two">
+      <div class="card food"><h3>Contra a inflamação</h3><ul>
+        <li>Sardinha, atum ou salmão: 2 a 3 vezes por semana</li>
+        <li>Azeite extra virgem todo dia</li>
+        <li>Frutas vermelhas, açaí puro e uva roxa</li>
+        <li>Folhas verde-escuras, brócolis e couve</li></ul></div>
+      <div class="card food"><h3>Para a insulina</h3><ul>
+        <li>Prato nesta ordem: salada, proteína e, por último, o carboidrato</li>
+        <li>Aveia, chia e feijão todo dia</li>
+        <li>Proteína em todas as refeições</li>
+        <li>Caminhada de 10 a 15 minutos depois do almoço e do jantar</li></ul></div>
+      <div class="card food"><h3>Para o fígado e o ácido úrico</h3><ul>
+        <li>Corte refrigerante, suco e bebida alcoólica</li>
+        <li>Diminua o açúcar e a farinha branca</li>
+        <li>Evite miúdos e excesso de carne vermelha</li>
+        <li>Beba 8 a 10 copos de água ao longo do dia</li></ul></div>
+      <div class="card food"><h3>Para os ossos e a menopausa</h3><ul>
+        <li>Iogurte natural, queijo branco e gergelim</li>
+        <li>Sol de 15 minutos nos braços e pernas, antes das 10h</li>
+        <li>Musculação 2 a 3 vezes por semana</li>
+        <li>Deitar e acordar sempre no mesmo horário</li></ul></div>
+    </div>
+
+    <h3 style="margin-top:22px">Suplementos</h3>
+    <p class="small muted">Vou confirmar com você na consulta, junto com os remédios que você já toma. Não comece antes.</p>
+    <div class="supl">
+      <div><b>Vitamina D3</b>Para repor a falta. Sugestão: 7.000 UI por dia, no almoço, por 8 semanas. Depois a gente refaz o exame.</div>
+      <div><b>Ômega-3 (EPA + DHA)</b>Para a inflamação, os triglicerídeos e o coração. Sugestão: 2 g por dia, no almoço.</div>
+      <div><b>Psyllium (fibra em pó)</b>Para baixar o colesterol ruim e o açúcar. Sugestão: 1 colher de sobremesa em 1 copo grande de água, antes do almoço.</div>
+      <div><b>Magnésio</b>Seu exame veio bom. Por enquanto, não precisa.</div>
+    </div>
+  </section>
+
+  <!-- PASSOS -->
+  <section id="passos">
+    <p class="eyebrow">Próximos passos</p>
+    <h2>Por onde <em>começar</em></h2>
+    <p class="small muted">Toque para marcar o que já fez. Fica salvo neste celular.</p>
+    <ul class="check" id="check">
+      <li><label><input type="checkbox" data-k="anamnese"><span>Responder a anamnese que a Lua mandou</span></label></li>
+      <li><label><input type="checkbox" data-k="medico"><span>Mostrar estes exames ao meu médico</span></label></li>
+      <li><label><input type="checkbox" data-k="usg"><span>Fazer o ultrassom de abdome</span></label></li>
+      <li><label><input type="checkbox" data-k="gineco"><span>Conversar com a ginecologista sobre a menopausa e a densitometria</span></label></li>
+      <li><label><input type="checkbox" data-k="plano"><span>Escolher o meu plano de acompanhamento</span></label></li>
+    </ul>
+  </section>
+
+  <!-- ACOMPANHAMENTO -->
+  <section id="acompanhamento">
+    <p class="eyebrow">Seu acompanhamento</p>
+    <h2>Vamos caminhar <em>juntas?</em></h2>
+    <p class="lead">Mudar exames assim leva alguns meses de cuidado constante. Por isso montei opções pelo <b>Novo Social</b>, com um valor que cabe no bolso.</p>
+    <div class="planos">
+      <div class="plano"><div class="pn">Sessão avulsa</div><div class="pv">R$ 75</div><div class="pd">1 consulta online</div></div>
+      <div class="plano dest"><div class="tag">Recomendado</div><div class="pn">Pacote 3 meses</div><div class="pv">R$ 225</div><div class="pd">3 consultas, 1 por mês<br>R$ 75 por mês</div></div>
+      <div class="plano"><div class="pn">Pacote 6 meses</div><div class="pv">R$ 450</div><div class="pd">6 consultas, 1 por mês<br>R$ 75 por mês</div></div>
+    </div>
+    <div class="card">
+      <h3>Como pagar</h3>
+      <p style="margin-top:4px"><b>Pix</b>, à vista ou todo mês. Chave CPF, em nome de Marlua Leite Palheta:</p>
+      <div class="pix"><code id="pix">04894789132</code><button class="btn" id="copiar" type="button">Copiar chave Pix</button></div>
+      <p class="small muted" style="margin-top:10px">Prefere pagar no cartão? Me chama no WhatsApp que eu te passo as opções.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="">
+    <p>Com carinho,</p>
+    <p class="assina">Lua Leite</p>
+    <p>Nutricionista · CRN/DF 16507 · @lualeitenutri</p>
+    <p style="margin-top:10px">Este material ajuda no seu cuidado, mas não substitui o acompanhamento médico.</p>
+  </div>
+</footer>
+
+<script>
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const KEY = 'exames-valeria-passos';
+const feitos = store.get(KEY, {});
+document.querySelectorAll('#check input').forEach(i => {
+  i.checked = !!feitos[i.dataset.k];
+  i.addEventListener('change', () => { feitos[i.dataset.k] = i.checked; store.set(KEY, feitos); });
+});
+
+document.getElementById('copiar').addEventListener('click', async e => {
+  const b = e.currentTarget, chave = document.getElementById('pix').textContent.trim();
+  try { await navigator.clipboard.writeText(chave); b.textContent = 'Chave copiada!'; }
+  catch(err){ const r = document.createRange(); r.selectNodeContents(document.getElementById('pix')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionada: copie'; }
+  setTimeout(() => b.textContent = 'Copiar chave Pix', 2500);
+});
+
+const links = [...document.querySelectorAll('#nav a')];
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) {
+  links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+  const on = links.find(l => l.classList.contains('on')); const nv = document.getElementById('nav');
+  on && nv.scrollTo({left: on.offsetLeft - 24, behavior:'smooth'});
+} }, {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
