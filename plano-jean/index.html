@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seus exames, Jean · Lua Leite</title>
+<meta name="theme-color" content="#FAF6F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* Página viva de exames · design system Lua Leite v2.0
+   Uma coluna, leitura no celular. Exames separados pela data da coleta e da análise. */
+:root{color-scheme:light;
+  --terra:#C4845A;--terra-light:#D9A07E;--terra-muted:#EDD5C2;--terra-texto:#9A5F38;
+  --sage:#8A9E7F;--sage-muted:#DAE5D5;--sage-texto:#5E7354;
+  --creme:#FAF6F0;--ink:#2C2420;--ink-soft:#5C4F48;--ink-muted:#9C8E86;--line:#EADFD3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--creme);color:var(--ink-soft);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--ink);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,9vw,50px)}
+h2{font-size:clamp(28px,7vw,36px)}
+h3{font-size:22px}
+h1 em,h2 em{font-style:italic;color:var(--terra)}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--terra-texto);font-weight:600}
+.small{font-size:14px}.muted{color:var(--ink-muted)}
+
+/* topo */
+.top{background:var(--terra-muted);padding:22px 0 30px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#E6C7AE;opacity:.55;right:-120px;top:-150px}
+.top .wrap{position:relative;z-index:1}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{width:150px;display:block}
+.brand span{font-size:12px;color:var(--ink-soft);text-align:right;line-height:1.4}
+.top h1{margin-top:22px}
+.top p.lead{margin-top:10px;font-size:17px;max-width:560px}
+.ficha{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px}
+.ficha b{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--terra-texto);font-weight:600}
+
+/* navegação */
+.nav{position:sticky;top:0;z-index:5;background:rgba(250,246,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.nav a.on{background:var(--terra);border-color:var(--terra);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+
+section{padding:38px 0 6px}
+section > h2{margin:6px 0 10px}
+section > p.lead{margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px;margin:14px 0;box-shadow:0 6px 18px -14px rgba(120,80,40,.4)}
+.two{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.mini{border-radius:12px;padding:16px 18px}
+.mini.t{background:var(--terra-muted)}.mini.s{background:var(--sage-muted)}
+.mini h3{font-size:21px;margin-bottom:6px}
+.mini ul{margin:0;padding-left:18px;font-size:15px}.mini li{margin:4px 0}
+.mini b{color:var(--ink)}
+
+/* linha do tempo por data */
+.data{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.data .dot{flex:none;width:44px;height:44px;border-radius:50%;background:var(--terra);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-weight:600}
+.data .dot small{font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.data.old .dot{background:var(--sage)}
+.datas{font-size:14px;color:var(--ink-muted)}
+.datas b{color:var(--ink-soft);font-weight:600}
+
+/* exames */
+.ex{list-style:none;margin:10px 0 0;padding:0}
+.ex li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.ex .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ex .nm{font-weight:600;color:var(--ink);font-size:15px}
+.ex .nm small{display:block;font-weight:400;color:var(--ink-muted);font-size:12.5px}
+.ex .val{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);white-space:nowrap;line-height:1}
+.ex .val span{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--ink-muted)}
+.ex .mid{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ex p{font-size:14.5px;margin-top:4px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.alto{background:var(--terra-muted);color:var(--terra-texto)}
+.ok{background:var(--sage-muted);color:var(--sage-texto)}
+.lim{background:#F1E6DA;color:var(--ink-soft)}
+.ref{font-size:12.5px;color:var(--ink-muted)}
+details.grp{margin-top:10px}
+details.grp summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--sage-muted);border-radius:12px;font-weight:600;color:var(--sage-texto);min-height:48px}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::after{content:"+";font-size:22px;line-height:1}
+details.grp[open] summary::after{content:"–"}
+
+/* peças */
+.peca{display:flex;gap:14px;margin:16px 0}
+.peca .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--terra);color:#fff;font-family:'Cormorant Garamond',serif;font-size:20px;display:flex;align-items:center;justify-content:center}
+.peca h3{margin-bottom:4px}
+.peca p{font-size:15.5px;margin-top:6px}
+.peca b{color:var(--ink)}
+.aviso{border-left:3px solid var(--terra);background:#fff;border-radius:0 12px 12px 0;padding:14px 16px;margin:18px 0;box-shadow:0 0 0 1px var(--terra-muted) inset;font-size:15.5px}
+.aviso b{color:var(--terra-texto)}
+
+/* plano */
+.food h3{display:flex;align-items:center;gap:8px;font-size:21px;margin-bottom:6px}
+.food ul{margin:0;padding-left:18px;font-size:15px}.food li{margin:4px 0}
+.supl{display:grid;gap:8px;margin-top:10px}
+.supl div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.supl b{display:block;color:var(--ink)}
+
+/* passos com marcação salva */
+.check{list-style:none;padding:0;margin:10px 0 0}
+.check label{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:8px 0;cursor:pointer;font-size:15.5px;min-height:48px}
+.check input{width:22px;height:22px;accent-color:var(--terra);flex:none;margin-top:1px}
+.check label:has(input:checked){background:var(--sage-muted);border-color:var(--sage-muted)}
+.check label:has(input:checked) span{text-decoration:line-through;color:var(--ink-muted)}
+
+/* orçamento */
+.planos{display:grid;gap:12px;grid-template-columns:1fr;margin-top:14px}
+@media(min-width:620px){.planos{grid-template-columns:1fr 1fr 1fr}}
+.plano{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;position:relative}
+.plano.dest{background:var(--terra-muted);border-color:var(--terra)}
+.plano .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--terra);color:#fff;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;padding:3px 12px;border-radius:99px;font-weight:600;white-space:nowrap}
+.plano .pn{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-muted);font-weight:600}
+.plano .pv{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--ink);line-height:1.1;margin:4px 0}
+.plano .pd{font-size:14px}
+.pix{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:8px}
+.pix code{font:600 18px/1 'DM Mono',ui-monospace,monospace;letter-spacing:1px;color:var(--terra-texto);background:var(--creme);padding:10px 12px;border-radius:6px}
+.btn{appearance:none;border:0;border-radius:99px;background:var(--terra);color:#fff;font:600 15px 'DM Sans',sans-serif;padding:0 20px;min-height:46px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+
+footer{margin-top:40px;padding:26px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-muted)}
+footer .logo{width:120px;margin-bottom:10px}
+.assina{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);margin-top:6px}
+@media print{.nav,.btn{display:none}body{background:#fff}.card,.ex li,.plano{box-shadow:none}details.grp{display:block}details.grp>*{display:block}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img class="logo" src="logo.png" alt="Lua Leite Nutricionista">
+      <span>Nutricionista · CRN/DF 16507<br>@lualeitenutri</span>
+    </div>
+    <p class="eyebrow" style="margin-top:22px">Seus exames</p>
+    <h1>Jean, seus exames <em>explicados</em></h1>
+    <p class="lead">Aqui ficam todos os seus exames, separados pela data em que foram feitos e analisados. Quando chegarem exames novos, eles entram aqui também, e você acompanha a sua evolução num lugar só.</p>
+    <div class="ficha">
+      <div><b>Paciente</b>Jean Barbosa Brauna</div>
+      <div><b>Idade</b>56 anos</div>
+      <div><b>Última atualização</b>15/12/2026</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap" id="nav">
+    <a href="#resumo">Resumo</a><a href="#urgente">Antes de tudo</a><a href="#dez">Dezembro</a><a href="#juntos">Juntando tudo</a><a href="#plano">O que fazer</a><a href="#passos">Próximos passos</a><a href="#acompanhamento">Acompanhamento</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- RESUMO -->
+  <section id="resumo">
+    <p class="eyebrow">Em 1 minuto</p>
+    <h2>O retrato de <em>agora</em></h2>
+    <div class="two">
+      <div class="mini t">
+        <h3>O que pede cuidado</h3>
+        <ul>
+          <li><b>Açúcar no sangue muito alto:</b> o diabetes está descontrolado</li>
+          <li><b>O pâncreas está cansado:</b> produz pouca insulina para tanto açúcar</li>
+          <li><b>Gordura no sangue:</b> triglicerídeos altos e colesterol "bom" baixo</li>
+          <li><b>Rins:</b> filtram bem, mas precisam ser vigiados</li>
+        </ul>
+      </div>
+      <div class="mini s">
+        <h3>O que está bem</h3>
+        <ul>
+          <li><b>Fígado</b> funcionando muito bem</li>
+          <li><b>Sangue:</b> sem anemia, defesas normais</li>
+          <li><b>Tireoide</b> normal</li>
+          <li><b>Próstata (PSA)</b> tranquila</li>
+          <li><b>Sem acetona na urina</b> e intestino sem sangue nem vermes</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:14px">A boa notícia: <b>você já está com uma endocrinologista</b>, e esses exames vão ajudar muito ela. A alimentação vai ser uma parte enorme do seu tratamento.</p>
+  </section>
+
+  <!-- URGENTE -->
+  <section id="urgente">
+    <p class="eyebrow">Antes de tudo</p>
+    <h2>Leve estes exames à sua <em>endocrinologista</em> agora</h2>
+    <div class="aviso"><b>Esta semana, não espere a próxima consulta.</b> Sua glicose está em 382 e a média dos últimos 3 meses está em 426. Isso é bem acima do que o corpo aguenta com segurança. Mande estes exames para ela hoje, pelo WhatsApp ou pela recepção do consultório, e pergunte se é preciso ajustar o remédio.</div>
+    <div class="card">
+      <h3>Vá ao pronto-socorro se sentir</h3>
+      <ul style="margin:8px 0 0;padding-left:18px;font-size:15.5px">
+        <li>Sede que não passa e muita vontade de fazer xixi</li>
+        <li>Enjoo, vômito ou dor na barriga</li>
+        <li>Respiração rápida ou hálito com cheiro de fruta</li>
+        <li>Sonolência forte, confusão ou fraqueza muito grande</li>
+        <li>Perda de peso rápida sem estar fazendo dieta</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">Esses sinais mostram que o açúcar alto está afetando o corpo e precisa de atendimento no mesmo dia.</p>
+    </div>
+  </section>
+
+  <!-- DEZEMBRO -->
+  <section id="dez">
+    <div class="data"><div class="dot">08<small>dez</small></div>
+      <div><h2 style="font-size:30px">Exames de <em>dezembro</em></h2>
+      <p class="datas">Coleta <b>08/12/2026</b> · Analisados em <b>15/12/2026</b> · Lab. Santa Maria (Hermes Pardini)</p></div>
+    </div>
+    <p style="margin-top:10px">Foi com estes exames que a gente começou.</p>
+
+    <ul class="ex">
+      <li><div class="row"><div class="nm">Hemoglobina glicada<small>média do açúcar em 3 meses</small></div><div class="val">16,5%</div></div>
+        <div class="mid"><span class="pill alto">Muito alta</span><span class="ref">diabetes a partir de 6,5% · meta em geral abaixo de 7%</span></div>
+        <p>Quer dizer que o açúcar ficou, em média, em 426 nos últimos 3 meses. É o exame mais importante desta lista.</p></li>
+      <li><div class="row"><div class="nm">Glicose em jejum</div><div class="val">382 <span>mg/dL</span></div></div>
+        <div class="mid"><span class="pill alto">Muito alta</span><span class="ref">60 a 99</span></div>
+        <p>Quase 4 vezes o normal, mesmo sem ter comido.</p></li>
+      <li><div class="row"><div class="nm">Açúcar na urina</div><div class="val">500 <span>mg/dL</span></div></div>
+        <div class="mid"><span class="pill alto">Presente</span><span class="ref">o normal é não ter</span></div>
+        <p>Quando o sangue tem açúcar demais, os rins jogam o excesso fora no xixi. Por isso dá sede e vontade de urinar.</p></li>
+      <li><div class="row"><div class="nm">Insulina · Peptídeo C<small>quanto o pâncreas está produzindo</small></div><div class="val">2,7 · 1,28</div></div>
+        <div class="mid"><span class="pill alto">Baixos para o açúcar</span><span class="ref">ref. 2 a 25 · 0,81 a 3,85</span></div>
+        <p>Parecem normais, mas com o açúcar em 382 o pâncreas deveria estar produzindo muito mais. Ele está cansado. O índice HOMA-Beta (3,05) confirma isso.</p></li>
+      <li><div class="row"><div class="nm">Triglicerídeos</div><div class="val">193 <span>mg/dL</span></div></div>
+        <div class="mid"><span class="pill alto">Alto</span><span class="ref">abaixo de 150</span></div>
+        <p>Gordura que sobe junto com o açúcar. Costuma cair bastante quando a glicose melhora.</p></li>
+      <li><div class="row"><div class="nm">HDL<small>colesterol "bom"</small></div><div class="val">36 <span>mg/dL</span></div></div>
+        <div class="mid"><span class="pill alto">Baixo</span><span class="ref">acima de 40</span></div>
+        <p>É o que "limpa" as veias. Hoje ele faz pouco esse trabalho.</p></li>
+      <li><div class="row"><div class="nm">LDL · Não-HDL<small>colesterol que pode grudar nas veias</small></div><div class="val">142 · 175</div></div>
+        <div class="mid"><span class="pill alto">Acima da meta</span><span class="ref">para quem tem diabetes, a meta costuma ser LDL abaixo de 100 ou de 70*</span></div>
+        <p>Para outra pessoa seria aceitável. Para quem tem diabetes, o coração pede um LDL mais baixo.</p></li>
+      <li><div class="row"><div class="nm">Creatinina · Filtração dos rins</div><div class="val">1,16 · 74</div></div>
+        <div class="mid"><span class="pill lim">Atenção</span><span class="ref">filtração ideal acima de 90 · normal acima de 60</span></div>
+        <p>Os rins filtram bem, mas um pouco abaixo do ideal. Como o diabetes pode cansar os rins, vale pedir o exame de microalbumina na urina.</p></li>
+    </ul>
+    <p class="ref" style="margin-top:6px">*Quem define a sua meta de colesterol é o seu médico.</p>
+
+    <details class="grp">
+      <summary>Exames de dezembro que vieram bons</summary>
+      <ul class="ex">
+        <li><div class="row"><div class="nm">TGO · TGP · Gama-GT<small>fígado</small></div><div class="val">17 · 16 · 35</div></div><div class="mid"><span class="pill ok">Ótimo</span></div><p>Seu fígado está funcionando muito bem.</p></li>
+        <li><div class="row"><div class="nm">Hemograma</div><div class="val">normal</div></div><div class="mid"><span class="pill ok">Bom</span></div><p>Hemoglobina 14,9: sem anemia. Defesas (7.000) e plaquetas (312 mil) normais.</p></li>
+        <li><div class="row"><div class="nm">TSH<small>tireoide</small></div><div class="val">1,52</div></div><div class="mid"><span class="pill ok">Bom</span><span class="ref">0,35 a 4,94</span></div></li>
+        <li><div class="row"><div class="nm">PSA total · livre<small>próstata</small></div><div class="val">0,48 · 46%</div></div><div class="mid"><span class="pill ok">Ótimo</span><span class="ref">até 2,5 · livre acima de 26%</span></div><p>Próstata tranquila.</p></li>
+        <li><div class="row"><div class="nm">Ureia · Ácido úrico</div><div class="val">43 · 4,8</div></div><div class="mid"><span class="pill ok">Bom</span></div></li>
+        <li><div class="row"><div class="nm">Sódio · Potássio</div><div class="val">137 · 4,7</div></div><div class="mid"><span class="pill ok">Bom</span></div></li>
+        <li><div class="row"><div class="nm">Urina: acetona e proteína</div><div class="val">negativas</div></div><div class="mid"><span class="pill ok">Bom</span></div><p>Sem acetona (corpos cetônicos), sem proteína, sem infecção.</p></li>
+        <li><div class="row"><div class="nm">Fezes: vermes e sangue oculto</div><div class="val">negativos</div></div><div class="mid"><span class="pill ok">Bom</span></div></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- JUNTOS -->
+  <section id="juntos">
+    <p class="eyebrow">Juntando tudo</p>
+    <h2>O que os exames <em>contam juntos</em></h2>
+
+    <div class="peca"><div class="n">1</div><div>
+      <h3>O açúcar é a prioridade número 1</h3>
+      <p>Glicada 16,5%, glicose 382 e açúcar na urina: o diabetes está descontrolado faz alguns meses. Açúcar alto por muito tempo machuca, aos poucos, os olhos, os rins, os nervos dos pés e o coração. <b>Quanto antes ele baixar, mais o corpo se protege.</b></p>
+    </div></div>
+
+    <div class="peca"><div class="n">2</div><div>
+      <h3>O pâncreas está cansado</h3>
+      <p>A insulina é a "chave" que leva o açúcar para dentro das células. Com o açúcar tão alto, o seu pâncreas deveria estar fabricando muita insulina, e está fabricando pouca. Às vezes ele volta a funcionar melhor quando o açúcar baixa. <b>A sua endocrinologista vai avaliar se você precisa de insulina ou de outro remédio</b>, e talvez peça outros exames para entender o motivo.</p>
+    </div></div>
+
+    <div class="peca"><div class="n">3</div><div>
+      <h3>Coração e rins entram no cuidado</h3>
+      <p>Triglicerídeos altos, HDL baixo e LDL acima da meta aumentam o risco para o coração, que já é maior em quem tem diabetes. Os rins ainda filtram bem (74), e a gente quer que continue assim. <b>Controlar o açúcar ajuda os dois ao mesmo tempo.</b></p>
+    </div></div>
+
+    <div class="peca"><div class="n">4</div><div>
+      <h3>Muita coisa está boa</h3>
+      <p>Fígado, sangue, tireoide, próstata e intestino vieram bem. E a urina não tem acetona, o que mostra que, por enquanto, o corpo não entrou numa crise. <b>É uma base boa para começar.</b></p>
+    </div></div>
+
+    <div class="aviso"><b>Importante:</b> a alimentação ajuda muito, mas com a glicada em 16,5% ela não resolve sozinha. O remédio é parte do tratamento. Nunca pare nem mude a dose sem falar com a sua médica.</div>
+  </section>
+
+  <!-- PLANO -->
+  <section id="plano">
+    <p class="eyebrow">O que vamos fazer juntos</p>
+    <h2>Pequenos passos, <em>grandes mudanças</em></h2>
+    <p class="lead">Comece pelo que for mais fácil para você. Na consulta, a gente monta o seu plano completo, junto com o remédio que a médica passar.</p>
+
+    <div class="two">
+      <div class="card food"><h3>Corte já</h3><ul>
+        <li>Refrigerante, suco (até o natural) e bebida alcoólica</li>
+        <li>Açúcar, doce, mel e achocolatado</li>
+        <li>Pão francês, biscoito e bolo</li>
+        <li>Para matar a sede: água, chá sem açúcar ou água com limão</li></ul></div>
+      <div class="card food"><h3>Monte o prato assim</h3><ul>
+        <li>Metade do prato com salada e legumes</li>
+        <li>Proteína em todas as refeições: ovo, frango, peixe, carne magra</li>
+        <li>Coma nesta ordem: salada, proteína e, por último, o carboidrato</li>
+        <li>Arroz, macarrão, batata ou cuscuz: só 1 porção pequena</li></ul></div>
+      <div class="card food"><h3>Fibras todo dia</h3><ul>
+        <li>Feijão, lentilha ou grão-de-bico</li>
+        <li>Aveia e chia</li>
+        <li>Frutas inteiras, com casca, 1 por vez e depois da refeição</li>
+        <li>Folhas verde-escuras, brócolis e couve</li></ul></div>
+      <div class="card food"><h3>Para o coração</h3><ul>
+        <li>Sardinha, atum ou peixe: 2 a 3 vezes por semana</li>
+        <li>Azeite extra virgem no lugar de frituras</li>
+        <li>Castanhas: um punhado pequeno por dia</li>
+        <li>Caminhada leve de 10 a 15 minutos depois do almoço e do jantar</li></ul></div>
+    </div>
+
+    <div class="aviso"><b>Se a médica começar insulina ou um remédio novo:</b> me avise logo. A gente ajusta a comida para o açúcar não cair demais. Tremor, suor frio, coração disparado e tontura são sinais de açúcar baixo: tome 1 copo de suco ou 1 colher de sopa de açúcar na água e avise a médica.</div>
+
+    <h3 style="margin-top:22px">Suplementos</h3>
+    <p class="small muted">Por enquanto, nenhum. Primeiro a sua médica ajusta o remédio e a gente acerta a comida. Depois disso, vou avaliar com você se vale usar ômega-3 (para os triglicerídeos) e fibra em pó, por exemplo o psyllium.</p>
+
+    <h3 style="margin-top:22px">Exames que vale pedir à médica</h3>
+    <div class="supl">
+      <div><b>Microalbumina na urina</b>Mostra cedo se o diabetes está cansando os rins.</div>
+      <div><b>Vitamina D e vitamina B12</b>A B12 pode cair com o uso de metformina, um remédio comum para diabetes.</div>
+      <div><b>Exame de fundo de olho e exame dos pés</b>São os cuidados de rotina de quem tem diabetes.</div>
+    </div>
+  </section>
+
+  <!-- PASSOS -->
+  <section id="passos">
+    <p class="eyebrow">Próximos passos</p>
+    <h2>Por onde <em>começar</em></h2>
+    <p class="small muted">Toque para marcar o que já fez. Fica salvo neste celular.</p>
+    <ul class="check" id="check">
+      <li><label><input type="checkbox" data-k="endo"><span>Mandar estes exames para a minha endocrinologista esta semana</span></label></li>
+      <li><label><input type="checkbox" data-k="bebidas"><span>Parar com refrigerante, suco e açúcar</span></label></li>
+      <li><label><input type="checkbox" data-k="anamnese"><span>Responder a anamnese que a Lua vai mandar</span></label></li>
+      <li><label><input type="checkbox" data-k="exames"><span>Pedir à médica os exames de microalbumina, vitamina D e B12</span></label></li>
+      <li><label><input type="checkbox" data-k="plano"><span>Escolher o meu plano de acompanhamento</span></label></li>
+    </ul>
+  </section>
+
+  <!-- ACOMPANHAMENTO -->
+  <section id="acompanhamento">
+    <p class="eyebrow">Seu acompanhamento</p>
+    <h2>Vamos caminhar <em>juntos?</em></h2>
+    <p class="lead">Baixar o açúcar e cuidar do coração leva alguns meses de cuidado constante, lado a lado com a sua médica. Por isso montei opções pelo <b>Novo Social</b>, com um valor que cabe no bolso.</p>
+    <div class="planos">
+      <div class="plano"><div class="pn">Sessão avulsa</div><div class="pv">R$ 75</div><div class="pd">1 consulta online</div></div>
+      <div class="plano dest"><div class="tag">Recomendado</div><div class="pn">Pacote 3 meses</div><div class="pv">R$ 225</div><div class="pd">3 consultas, 1 por mês<br>R$ 75 por mês</div></div>
+      <div class="plano"><div class="pn">Pacote 6 meses</div><div class="pv">R$ 450</div><div class="pd">6 consultas, 1 por mês<br>R$ 75 por mês</div></div>
+    </div>
+    <div class="card">
+      <h3>Como pagar</h3>
+      <p style="margin-top:4px"><b>Pix</b>, à vista ou todo mês. Chave CPF, em nome de Marlua Leite Palheta:</p>
+      <div class="pix"><code id="pix">04894789132</code><button class="btn" id="copiar" type="button">Copiar chave Pix</button></div>
+      <p class="small muted" style="margin-top:10px">Prefere pagar no cartão? Me chama no WhatsApp que eu te passo as opções.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="">
+    <p>Com carinho,</p>
+    <p class="assina">Lua Leite</p>
+    <p>Nutricionista · CRN/DF 16507 · @lualeitenutri</p>
+    <p style="margin-top:10px">Este material ajuda no seu cuidado, mas não substitui o acompanhamento médico.</p>
+  </div>
+</footer>
+
+<script>
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const KEY = 'exames-jean-passos';
+const feitos = store.get(KEY, {});
+document.querySelectorAll('#check input').forEach(i => {
+  i.checked = !!feitos[i.dataset.k];
+  i.addEventListener('change', () => { feitos[i.dataset.k] = i.checked; store.set(KEY, feitos); });
+});
+
+document.getElementById('copiar').addEventListener('click', async e => {
+  const b = e.currentTarget, chave = document.getElementById('pix').textContent.trim();
+  try { await navigator.clipboard.writeText(chave); b.textContent = 'Chave copiada!'; }
+  catch(err){ const r = document.createRange(); r.selectNodeContents(document.getElementById('pix')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selecionada: copie'; }
+  setTimeout(() => b.textContent = 'Copiar chave Pix', 2500);
+});
+
+const links = [...document.querySelectorAll('#nav a')];
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) {
+  links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+  const on = links.find(l => l.classList.contains('on')); const nv = document.getElementById('nav');
+  on && nv.scrollTo({left: on.offsetLeft - 24, behavior:'smooth'});
+} }, {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
