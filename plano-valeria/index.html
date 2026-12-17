@@ -131,6 +131,25 @@ footer{margin-top:40px;padding:26px 0 40px;border-top:1px solid var(--line);font
 footer .logo{width:120px;margin-bottom:10px}
 .assina{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);margin-top:6px}
 @media print{.nav,.btn{display:none}body{background:#fff}.card,.ex li,.plano{box-shadow:none}details.grp{display:block}details.grp>*{display:block}}
+
+/* abas */
+html{scroll-padding-top:120px}
+.tabs{position:sticky;top:0;z-index:6;background:var(--creme);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
+.tabs button{flex:1;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px 'DM Sans',sans-serif;border-radius:99px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.nav{top:65px}
+.painel[hidden]{display:none}
+.evo{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+.evo th{background:var(--terra-muted);color:var(--ink);font-size:10px;letter-spacing:.6px;text-transform:uppercase;text-align:left;padding:9px 6px;font-weight:600}
+.evo td{padding:10px 6px;border-top:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.metas{display:grid;gap:10px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:620px){.metas{grid-template-columns:1fr 1fr 1fr}}
+.meta{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.meta.dest{background:var(--sage-muted);border-color:var(--sage)}
+.meta .pn{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);font-weight:600}
+.meta .pv{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--ink);line-height:1.1;margin:4px 0}
+.meta .pd{font-size:14px}
 </style>
 </head>
 <body>
@@ -141,17 +160,25 @@ footer .logo{width:120px;margin-bottom:10px}
       <img class="logo" src="logo.png" alt="Lua Leite Nutricionista">
       <span>Nutricionista · CRN/DF 16507<br>@lualeitenutri</span>
     </div>
-    <p class="eyebrow" style="margin-top:22px">Seus exames</p>
-    <h1>Valéria, seus exames <em>explicados</em></h1>
-    <p class="lead">Aqui ficam todos os seus exames, separados pela data em que foram feitos e analisados. Quando chegarem exames novos, eles entram aqui também, e você acompanha a sua evolução num lugar só.</p>
+    <p class="eyebrow" style="margin-top:22px">Seu acompanhamento</p>
+    <h1>Valéria, sua saúde <em>explicada</em></h1>
+    <p class="lead">Aqui ficam seus exames e suas medidas, separados pela data em que foram feitos. A cada novo exame ou nova pesagem, tudo entra aqui, e você acompanha a sua evolução num lugar só.</p>
     <div class="ficha">
       <div><b>Paciente</b>Valéria Almeida Rodrigues</div>
       <div><b>Idade</b>53 anos</div>
-      <div><b>Última atualização</b>15/12/2026</div>
+      <div><b>Última atualização</b>17/12/2026</div>
     </div>
   </div>
 </header>
 
+<div class="tabs" role="tablist" aria-label="Abas">
+  <div class="wrap">
+    <button type="button" role="tab" id="t-exames" aria-controls="tab-exames" aria-selected="true">Exames</button>
+    <button type="button" role="tab" id="t-corpo" aria-controls="tab-corpo" aria-selected="false">Avaliação física</button>
+  </div>
+</div>
+
+<div class="painel" id="tab-exames" role="tabpanel" aria-labelledby="t-exames">
 <nav class="nav" aria-label="Seções">
   <div class="wrap" id="nav">
     <a href="#resumo">Resumo</a><a href="#dez">Dezembro</a><a href="#nov">Novembro</a><a href="#juntos">Juntando tudo</a><a href="#plano">O que fazer</a><a href="#passos">Próximos passos</a><a href="#acompanhamento">Acompanhamento</a>
@@ -368,6 +395,132 @@ footer .logo{width:120px;margin-bottom:10px}
   </section>
 
 </main>
+</div>
+
+<div class="painel" id="tab-corpo" role="tabpanel" aria-labelledby="t-corpo" hidden>
+<nav class="nav" aria-label="Seções da avaliação física">
+  <div class="wrap" id="nav2">
+    <a href="#partida">Ponto de partida</a><a href="#medidas">Suas medidas</a><a href="#entenda">O que quer dizer</a><a href="#metas">Metas</a><a href="#pesar">Como se pesar</a><a href="#evolucao">Evolução</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="partida">
+    <div class="data"><div class="dot">17<small>dez</small></div>
+      <div><h2 style="font-size:30px">Seu ponto de <em>partida</em></h2>
+      <p class="datas">Medida em <b>17/12/2026</b>, às 17h55 · Balança de bioimpedância Relaxmedic</p></div>
+    </div>
+    <p style="margin-top:12px">A bioimpedância mostra do que o seu peso é feito: quanto é gordura, quanto é músculo, osso e água. Por isso ela conta mais do que o número da balança.</p>
+    <div class="two" style="margin-top:14px">
+      <div class="mini t">
+        <h3>O que pede cuidado</h3>
+        <ul>
+          <li><b>Gordura do corpo:</b> quase metade do seu peso</li>
+          <li><b>Gordura visceral:</b> a que fica em volta dos órgãos, alta</li>
+        </ul>
+      </div>
+      <div class="mini s">
+        <h3>O que está bem</h3>
+        <ul>
+          <li><b>Ossos:</b> massa óssea excelente</li>
+          <li><b>Água:</b> hidratação adequada</li>
+          <li><b>Músculo:</b> uma boa base para proteger e aumentar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="medidas">
+    <p class="eyebrow">Número por número</p>
+    <h2>Suas <em>medidas</em></h2>
+    <ul class="ex">
+      <li><div class="row"><div class="nm">Peso</div><div class="val">91,5 <span>kg</span></div></div>
+        <div class="mid"><span class="pill alto">Acima do ideal</span></div></li>
+      <li><div class="row"><div class="nm">IMC<small>relação entre peso e altura</small></div><div class="val">32,4</div></div>
+        <div class="mid"><span class="pill alto">Obesidade grau 1</span><span class="ref">ideal 18,5 a 24,9</span></div></li>
+      <li><div class="row"><div class="nm">Gordura do corpo</div><div class="val">45,9% <span>· 42 kg</span></div></div>
+        <div class="mid"><span class="pill alto">Alta</span><span class="ref">ideal até cerca de 35%</span></div>
+        <p>Quase metade do seu peso é gordura. É ela que a gente quer diminuir.</p></li>
+      <li><div class="row"><div class="nm">Gordura visceral<small>em volta do fígado e dos órgãos</small></div><div class="val">12,2</div></div>
+        <div class="mid"><span class="pill alto">Alta</span><span class="ref">ideal até 9</span></div>
+        <p>É a gordura que mais mexe com o açúcar, o colesterol e o fígado.</p></li>
+      <li><div class="row"><div class="nm">Massa muscular</div><div class="val">46,4 <span>kg</span></div></div>
+        <div class="mid"><span class="pill lim">Proteger</span></div>
+        <p>Em quilos, é uma boa base. Está baixa só em proporção à gordura. Vamos proteger e aumentar.</p></li>
+      <li><div class="row"><div class="nm">Idade do corpo</div><div class="val">58 <span>anos</span></div></div>
+        <div class="mid"><span class="pill lim">Acima da sua idade</span><span class="ref">você tem 53</span></div>
+        <p>Com menos gordura e mais músculo, esse número desce.</p></li>
+    </ul>
+    <details class="grp">
+      <summary>Medidas que vieram boas</summary>
+      <ul class="ex">
+        <li><div class="row"><div class="nm">Massa óssea</div><div class="val">3,0 <span>kg</span></div></div><div class="mid"><span class="pill ok">Excelente</span></div></li>
+        <li><div class="row"><div class="nm">Água do corpo</div><div class="val">37,8 <span>kg</span></div></div><div class="mid"><span class="pill ok">Adequada</span></div>
+          <p>A balança marcou "desidratado" só porque a gordura é alta. Para o tamanho dos seus músculos e órgãos, a água está no ponto certo.</p></li>
+        <li><div class="row"><div class="nm">Peso sem a gordura<small>músculos, ossos, órgãos e água</small></div><div class="val">49,5 <span>kg</span></div></div><div class="mid"><span class="pill ok">Base</span></div></li>
+        <li><div class="row"><div class="nm">Gasto em repouso<small>energia que o corpo usa parado</small></div><div class="val">1.569 <span>kcal</span></div></div><div class="mid"><span class="pill ok">Referência</span></div></li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="entenda">
+    <p class="eyebrow">Juntando com os exames</p>
+    <h2>O que isso <em>quer dizer</em></h2>
+    <div class="peca"><div class="n">1</div><div>
+      <h3>A balança confirma os exames</h3>
+      <p>A gordura visceral alta anda junto com o que apareceu no sangue: triglicerídeos altos, colesterol bom baixo, insulina trabalhando dobrado e o fígado sobrecarregado. <b>Quando essa gordura diminui, esses exames melhoram juntos.</b></p>
+    </div></div>
+    <div class="peca"><div class="n">2</div><div>
+      <h3>O foco é gordura, não só peso</h3>
+      <p>Se você perder peso e perder músculo junto, o metabolismo fica mais lento. Por isso a gente cuida da proteína em todas as refeições e do movimento. <b>O objetivo é a gordura cair e o músculo ficar.</b></p>
+    </div></div>
+    <div class="peca"><div class="n">3</div><div>
+      <h3>A menopausa faz o músculo pedir mais atenção</h3>
+      <p>Nessa fase, o corpo perde músculo com mais facilidade. Musculação 2 a 3 vezes por semana e proteína em todas as refeições protegem os músculos e os ossos.</p>
+    </div></div>
+  </section>
+
+  <section id="metas">
+    <p class="eyebrow">Passo a passo</p>
+    <h2>Suas <em>metas</em></h2>
+    <p class="lead">A balança sugere chegar a 63 kg, mas isso é para lá na frente. Perder de 5% a 10% do peso já melhora o açúcar, o colesterol e o fígado.</p>
+    <div class="metas">
+      <div class="meta dest"><div class="pn">Meta 1 · 3 meses</div><div class="pv">86,9 kg</div><div class="pd">menos 4,6 kg (5%)</div></div>
+      <div class="meta"><div class="pn">Meta 2 · 6 meses</div><div class="pv">82,4 kg</div><div class="pd">menos 9,1 kg (10%)</div></div>
+      <div class="meta"><div class="pn">Seu sonho</div><div class="pv">70 kg</div><div class="pd">passo a passo, com saúde</div></div>
+    </div>
+    <p style="margin-top:12px">Também vamos acompanhar a <b>cintura</b>, que a gente mede na consulta, e a <b>gordura visceral</b>. Às vezes a balança anda devagar, mas a cintura já diminuiu.</p>
+  </section>
+
+  <section id="pesar">
+    <p class="eyebrow">Para comparar certo</p>
+    <h2>Como se <em>pesar</em></h2>
+    <p class="lead">A balança de casa muda o resultado conforme a água, o horário e a comida. Para comparar uma medida com a outra, faça sempre do mesmo jeito:</p>
+    <div class="supl">
+      <div><b>De manhã, em jejum</b>Depois de ir ao banheiro, antes de comer ou beber.</div>
+      <div><b>Descalça e com os pés secos</b>Os pés precisam tocar bem as placas da balança.</div>
+      <div><b>Sem treino antes</b>Exercício e suor mudam a leitura da água e da gordura.</div>
+      <div><b>A cada 15 dias</b>Pesar todo dia confunde. A mudança aparece de semana em semana.</div>
+    </div>
+  </section>
+
+  <section id="evolucao">
+    <p class="eyebrow">Sua evolução</p>
+    <h2>Medida por <em>medida</em></h2>
+    <p class="small muted">Cada nova pesagem entra aqui embaixo.</p>
+    <div style="overflow-x:auto">
+    <table class="evo">
+      <thead><tr><th>Data</th><th>Peso</th><th>Gordura</th><th>Visceral</th><th>Músculo</th></tr></thead>
+      <tbody>
+        <tr><td>17/12/2026</td><td>91,5 kg</td><td>45,9%</td><td>12,2</td><td>46,4 kg</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+</main>
+</div>
 
 <footer>
   <div class="wrap">
@@ -404,7 +557,31 @@ const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersec
   const on = links.find(l => l.classList.contains('on')); const nv = document.getElementById('nav');
   on && nv.scrollTo({left: on.offsetLeft - 24, behavior:'smooth'});
 } }, {rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+document.querySelectorAll('#tab-exames section[id]').forEach(s => io.observe(s));
+const painéis = {exames: document.getElementById('tab-exames'), corpo: document.getElementById('tab-corpo')};
+function abrirAba(qual, rolar){
+  for (const [k, el] of Object.entries(painéis)) {
+    el.hidden = k !== qual;
+    document.getElementById('t-' + k).setAttribute('aria-selected', k === qual);
+  }
+  if (rolar) window.scrollTo({top: document.querySelector('.tabs').offsetTop, behavior: 'smooth'});
+}
+document.getElementById('t-exames').addEventListener('click', () => { abrirAba('exames', true); history.replaceState(null, '', '#exames'); });
+document.getElementById('t-corpo').addEventListener('click', () => { abrirAba('corpo', true); history.replaceState(null, '', '#corpo'); });
+function pelaHash(){
+  const h = location.hash.slice(1); if (!h) return;
+  if (h === 'corpo' || h === 'exames') return abrirAba(h, false);
+  const alvo = document.getElementById(h);
+  if (alvo && painéis.corpo.contains(alvo)) abrirAba('corpo', false);
+  else if (alvo && painéis.exames.contains(alvo)) abrirAba('exames', false);
+}
+pelaHash(); window.addEventListener('hashchange', pelaHash);
+
+const links2 = [...document.querySelectorAll('#nav2 a')];
+const io2 = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) {
+  links2.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+} }, {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#tab-corpo section[id]').forEach(s => io2.observe(s));
 </script>
 </body>
 </html>
