@@ -150,6 +150,103 @@ html{scroll-padding-top:120px}
 .meta .pn{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-muted);font-weight:600}
 .meta .pv{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--ink);line-height:1.1;margin:4px 0}
 .meta .pd{font-size:14px}
+
+/* plano alimentar (modelo do plano da Lin) */
+:root{--g-prot:#c4845a;--g-carb:#e2b867;--g-leg:#8a9e7f;--g-fruta:#d9788a;--g-gord:#7f8031;--g-liq:#edd5c2}
+.pm-metas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+@media(min-width:620px){.pm-metas{grid-template-columns:repeat(4,1fr)}}
+.pm-metas div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pm-metas b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--terra-texto);line-height:1.1}
+.pm-metas span{font-size:14px}
+.pm-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-muted);margin-top:14px}
+.pm-legend span{display:inline-flex;align-items:center;gap:6px}
+.pm-legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.pm-sup{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 16px 16px;margin-top:10px}
+.pm-days,.pm-srow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:center}
+.pm-days{padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.pm-days span{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-align:center;color:var(--ink-muted)}
+.pm-days span.hoje{color:var(--terra-texto)}
+.pm-srow{padding:12px 0;border-bottom:1px dotted var(--line)}
+.pm-srow>div{grid-column:1/-1;margin-bottom:6px}
+.pm-srow strong{display:block;color:var(--ink);font-weight:600;font-size:15.5px}
+.pm-srow small{display:block;font-size:14px;line-height:1.45}
+.pm-srow label{display:flex;justify-content:center;cursor:pointer;min-height:40px;align-items:center}
+.pm-srow input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;border:1.5px solid var(--sage);border-radius:6px;background:#fff;cursor:pointer}
+.pm-srow input:checked{background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23faf6f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.pm-srow input.hoje{border-width:2.5px;border-color:var(--terra)}
+.pm-supfoot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;font-size:14px}
+.pm-supfoot b{color:var(--ink)}
+.pm-btn{font:500 14px 'DM Sans',sans-serif;min-height:40px;padding:0 18px;border-radius:99px;border:1.5px solid var(--terra);background:transparent;color:var(--terra-texto);cursor:pointer}
+.pm-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pm-time{font:500 14px/1 'DM Sans',sans-serif;color:var(--terra-texto);background:var(--terra-muted);padding:6px 12px;border-radius:99px}
+.pm-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 18px 12px;margin:10px -18px 0}
+.pm-row::-webkit-scrollbar{height:6px}.pm-row::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+@media(min-width:720px){.pm-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));overflow:visible;margin:10px 0 0;padding:4px 0 0}}
+.pm-card{flex:0 0 84%;scroll-snap-align:center;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 16px rgba(44,36,32,.08)}
+.pm-ph{position:relative;aspect-ratio:4/3;background:var(--terra-muted);overflow:hidden}
+.pm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pm-opt{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;background:var(--creme);color:var(--terra-texto);padding:5px 10px;border-radius:99px}
+.pm-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pm-body h3{font-size:22px;font-weight:600}
+.pm-items{list-style:none;margin:0;padding:0}
+.pm-items li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dotted var(--line);font-size:14.5px;line-height:1.4}
+.pm-items li:first-child{border-top:0}
+.pm-items i{width:9px;height:9px;border-radius:50%}
+.pm-items em,.pm-swap li em{font-style:normal;color:var(--terra-texto);font-size:13px;text-align:right}
+.pm-tip{margin-top:auto;font-size:14px;line-height:1.5;color:var(--ink);background:var(--terra-muted);border-radius:6px;padding:10px 12px}
+details.pm-trocas{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+details.pm-trocas summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;min-height:50px;font:500 21px 'Cormorant Garamond',serif;color:var(--ink)}
+details.pm-trocas summary::-webkit-details-marker{display:none}
+details.pm-trocas summary::after{content:"+";font:400 22px 'DM Sans',sans-serif;color:var(--terra)}
+details.pm-trocas[open] summary::after{content:"–"}
+.pm-swaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;padding:4px 16px 16px;border-top:1px solid var(--line)}
+.pm-swap{padding-top:12px}
+.pm-swap h4{margin:0 0 4px;font:600 12px/1.4 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:8px}
+.pm-swap h4 i{width:10px;height:10px;border-radius:50%}
+.pm-swap .base{font-size:14px;color:var(--ink-muted)}
+.pm-swap ul{list-style:none;margin:4px 0 0;padding:0}
+.pm-swap li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 0;border-top:1px dotted var(--line);font-size:14.5px}
+.pm-swap .note{font-size:13px;line-height:1.5;color:var(--sage-texto);margin-top:6px}
+.pm-aviso{border-radius:12px;padding:12px 16px;font-size:15px;color:var(--ink);background:var(--sage-muted);margin-top:14px}
+.pm-day{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pm-day li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.pm-day b{font-size:13px;color:var(--terra-texto);font-weight:600}
+.pm-day span{font:600 20px/1.2 'Cormorant Garamond',serif;color:var(--ink)}
+.pm-day small{font-size:14px;line-height:1.45}
+.pm-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.pm-rule{border-radius:12px;padding:16px 18px;background:#fff;border:1px solid var(--line)}
+.pm-rule h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.pm-rule p{font-size:15px;line-height:1.55}
+.pm-rule.out{background:var(--terra-muted);border-color:var(--terra-muted)}
+.pm-rule.go{background:var(--sage-muted);border-color:var(--sage-muted)}
+.pm-rule a.ver{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;font-weight:600;font-size:14px;color:var(--terra-texto)}
+details.pm-rec{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+details.pm-rec summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;min-height:52px}
+details.pm-rec summary::-webkit-details-marker{display:none}
+details.pm-rec summary span{font:600 20px/1.2 'Cormorant Garamond',serif;color:var(--ink)}
+details.pm-rec summary small{display:block;font:400 13px 'DM Sans',sans-serif;color:var(--ink-muted)}
+details.pm-rec summary::after{content:"+";font-size:22px;color:var(--terra)}
+details.pm-rec[open] summary::after{content:"–"}
+.pm-recbody{padding:0 16px 16px;border-top:1px solid var(--line)}
+.pm-recbody h4{margin:12px 0 4px;font:600 12px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-texto)}
+.pm-recbody ul,.pm-recbody ol{margin:0;padding-left:20px;font-size:15px}
+.pm-recbody li{margin:3px 0}
+.pm-manuais{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:10px}
+.pm-manual{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:72px}
+.pm-manual span{display:flex;flex-direction:column;gap:2px}
+.pm-manual b{font:600 22px/1.2 'Cormorant Garamond',serif}
+.pm-manual small{font-size:14px;color:var(--ink-soft)}
+.pm-manual i{font-style:normal;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--terra);color:#fff}
+.pm-semana td:first-child{font-weight:600;color:var(--terra-texto)}
+.pm-semana td{white-space:normal;min-width:90px}
+.pm-cgrp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 16px 10px;margin-top:10px}
+.pm-cgrp h3{font-size:21px;font-weight:600;margin:10px 0 4px}
+.pm-cgrp label{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px dotted var(--line);font-size:15px;cursor:pointer;min-height:44px}
+.pm-cgrp label:first-of-type{border-top:0}
+.pm-cgrp input{width:22px;height:22px;accent-color:var(--sage);flex:none}
+.pm-cgrp label span{flex:1}
+.pm-cgrp label em{font-style:normal;font-size:13px;color:var(--terra-texto);text-align:right}
+.pm-cgrp label:has(input:checked) span{text-decoration:line-through;color:var(--ink-muted)}
 </style>
 </head>
 <body>
@@ -161,24 +258,179 @@ html{scroll-padding-top:120px}
       <span>Nutricionista · CRN/DF 16507<br>@lualeitenutri</span>
     </div>
     <p class="eyebrow" style="margin-top:22px">Seu acompanhamento</p>
-    <h1>Valéria, sua saúde <em>explicada</em></h1>
-    <p class="lead">Aqui ficam seus exames e suas medidas, separados pela data em que foram feitos. A cada novo exame ou nova pesagem, tudo entra aqui, e você acompanha a sua evolução num lugar só.</p>
+    <h1>Valéria, seu plano e sua <em>saúde</em></h1>
+    <p class="lead">Aqui ficam o seu plano alimentar, os seus exames e as suas medidas, cada um na sua aba. A cada consulta, tudo é atualizado aqui, e você acompanha a sua evolução num lugar só.</p>
     <div class="ficha">
       <div><b>Paciente</b>Valéria Almeida Rodrigues</div>
       <div><b>Idade</b>53 anos</div>
-      <div><b>Última atualização</b>17/12/2026</div>
+      <div><b>Última atualização</b>18/12/2026</div>
     </div>
   </div>
 </header>
 
 <div class="tabs" role="tablist" aria-label="Abas">
   <div class="wrap">
-    <button type="button" role="tab" id="t-exames" aria-controls="tab-exames" aria-selected="true">Exames</button>
-    <button type="button" role="tab" id="t-corpo" aria-controls="tab-corpo" aria-selected="false">Avaliação física</button>
+    <button type="button" role="tab" id="t-plano" aria-controls="tab-plano" aria-selected="true">Plano</button>
+    <button type="button" role="tab" id="t-exames" aria-controls="tab-exames" aria-selected="false">Exames</button>
+    <button type="button" role="tab" id="t-corpo" aria-controls="tab-corpo" aria-selected="false">Avaliação</button>
   </div>
 </div>
 
-<div class="painel" id="tab-exames" role="tabpanel" aria-labelledby="t-exames">
+<div class="painel" id="tab-plano" role="tabpanel" aria-labelledby="t-plano">
+<nav class="nav" aria-label="Seções do plano alimentar">
+  <div class="wrap" id="nav3">
+    <a href="#p-inicio">Como usar</a><a href="#p-sup">Suplemento</a><a href="#p-cafe">Café 7h</a><a href="#p-almoco">Almoço 12h</a><a href="#p-lanche">Lanche 16h</a><a href="#p-noite">Noite 19h30</a><a href="#p-semana">Semana pronta</a><a href="#p-compras">Compras</a><a href="#p-sono">Chá e sono</a><a href="#p-dia">Seu dia</a><a href="#p-lembrar">Para lembrar</a><a href="#p-receitas">Receitas</a><a href="#p-materiais">Materiais</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="p-inicio">
+    <div class="data"><div class="dot">18<small>dez</small></div>
+      <div><h2 style="font-size:30px">Seu plano <em>alimentar</em></h2>
+      <p class="datas">Feito na consulta de <b>18/12/2026</b> · Fase 1: low FODMAP (4 a 6 semanas)</p></div>
+    </div>
+    <p style="margin-top:12px">Escolha uma opção em cada refeição: dentro da mesma refeição, todas valem o mesmo. Embaixo de cada refeição estão as trocas. As fotos são ilustrativas: o que vale é a lista de cada cartão.</p>
+    <div class="pm-metas">
+      <div><b>4</b><span>refeições no dia</span></div>
+      <div><b>Proteína</b><span>em todas elas</span></div>
+      <div><b>Fibra</b><span>todo dia, para o intestino</span></div>
+      <div><b>2 L</b><span>de água por dia</span></div>
+    </div>
+    <p class="pm-aviso" style="margin-top:14px"><b>Feito para dar menos trabalho:</b> o mesmo café todo dia, a semana já montada e a lista de compras pronta. Menos decisões na hora da fome, mais constância.</p>
+    <div class="pm-legend" id="pm-legend" aria-label="Cores dos grupos de alimento"></div>
+  </section>
+
+  <section id="p-sup">
+    <p class="eyebrow">Marque o que fez</p>
+    <h2>Sua semana</h2>
+    <p class="lead">Marque cada dia em que fez. A coluna de hoje fica destacada, e na segunda-feira a tabela começa limpa de novo.</p>
+    <div class="pm-sup">
+      <div class="pm-days" id="pm-days" aria-hidden="true"></div>
+      <div id="pm-suprows"></div>
+      <div class="pm-supfoot"><span>Hoje: <b id="pm-hoje">0 de 3</b></span><button type="button" class="pm-btn" id="pm-reset">Limpar a semana</button></div>
+    </div>
+  </section>
+
+  <div id="pm-meals"></div>
+
+  <section id="p-semana">
+    <p class="eyebrow">Sem precisar decidir</p>
+    <h2>Semana <em>pronta</em></h2>
+    <p class="lead">Siga a tabela. Se um dia sair diferente, tudo bem: no dia seguinte, volte para a linha do dia. O café é sempre a opção 1, mudando só a fruta.</p>
+    <div style="overflow-x:auto">
+    <table class="evo pm-semana">
+      <thead><tr><th>Dia</th><th>Almoço</th><th>Lanche 16h</th><th>Noite</th></tr></thead>
+      <tbody>
+        <tr><td>Seg</td><td>Frango e lentilha</td><td>Iogurte com fruta</td><td>Sanduíche de frango</td></tr>
+        <tr><td>Ter</td><td>Carne moída e batata</td><td>Ovos com fruta</td><td>Mini hambúrguer</td></tr>
+        <tr><td>Qua</td><td>Peixe com abóbora</td><td>Queijo com fruta</td><td>Sanduíche de sardinha</td></tr>
+        <tr><td>Qui</td><td>Frango e lentilha</td><td>Iogurte com fruta</td><td>Sanduíche de frango</td></tr>
+        <tr><td>Sex</td><td>Sobrecoxa e batata-doce</td><td>Pão de frigideira</td><td>Mini hambúrguer</td></tr>
+        <tr><td>Sáb</td><td>Carne moída e batata</td><td>Ovos com fruta</td><td>Sanduíche de sardinha</td></tr>
+        <tr><td>Dom</td><td>Livre, com a regra do prato</td><td>Queijo com fruta</td><td>Sanduíche de frango</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="pm-rules" style="margin-top:14px">
+      <div class="pm-rule go"><h3>Dia de preparo: domingo</h3><p>Asse o pão e congele em fatias. Cozinhe 6 ovos, a lentilha e o frango da semana. Modele os mini hambúrgueres e congele. Lave as folhas e pique os legumes.</p></div>
+      <div class="pm-rule"><h3>Quarta: reforço</h3><p>Asse o peixe ou a sobrecoxa, cozinhe mais ovos e confira o que falta na geladeira.</p></div>
+      <div class="pm-rule"><h3>Lembretes no celular</h3><p>Coloque alarmes para 12h, 16h, 19h30 e 20h30, com o nome da refeição. Assim a fome não pega você de surpresa.</p></div>
+    </div>
+  </section>
+
+  <section id="p-compras">
+    <p class="eyebrow">Para 1 semana · 1 pessoa</p>
+    <h2>Lista de <em>compras</em></h2>
+    <p class="lead">Organizada por setor do mercado. Marque o que já tem em casa: fica salvo neste celular.</p>
+    <div id="pm-compras"></div>
+    <div class="pm-supfoot"><span>Marcados: <b id="pm-ccount">0</b></span><button type="button" class="pm-btn" id="pm-creset">Limpar a lista</button></div>
+  </section>
+
+  <section id="p-sono">
+    <p class="eyebrow">A partir das 20h30</p>
+    <h2>Chá e <em>sono</em></h2>
+    <p class="lead">Dormir bem ajuda a fome, o açúcar no sangue e a vontade de comer por ansiedade. O chá é o sinal para o corpo começar a desacelerar.</p>
+    <div class="pm-row">
+      <article class="pm-card"><div class="pm-ph"><img src="https://images.pexels.com/photos/463445/pexels-photo-463445.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Xícara de chá" loading="lazy" referrerpolicy="no-referrer"><span class="pm-opt">Opção 1</span></div>
+        <div class="pm-body"><h3>Leão Fases Mamãe Serena</h3>
+          <ul class="pm-items"><li><i style="background:var(--g-liq)"></i><span>Alcaravia, funcho e melissa</span><em>1 sachê</em></li><li><i style="background:var(--g-liq)"></i><span>Água quente</span><em>1 xícara</em></li></ul>
+          <p class="pm-tip">Abafe por 5 minutos. <a href="https://www.mercadolivre.com.br/leao-fases-mamae-serena-alcaravia-funcho-e-melissa-10-saches/p/MLB66455215">Onde comprar</a></p></div></article>
+      <article class="pm-card"><div class="pm-ph"><img src="https://images.pexels.com/photos/29632130/pexels-photo-29632130.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Chá calmante" loading="lazy" referrerpolicy="no-referrer"><span class="pm-opt">Opção 2</span></div>
+        <div class="pm-body"><h3>Camomila com maracujá</h3>
+          <ul class="pm-items"><li><i style="background:var(--g-liq)"></i><span>Sachê de camomila com maracujá</span><em>1 sachê</em></li><li><i style="background:var(--g-liq)"></i><span>Ou natural: flores de camomila + folhas de maracujá</span><em>1 col. sopa + 3 folhas</em></li></ul>
+          <p class="pm-tip">Natural: água quente sobre as ervas, tampe e deixe 10 minutos. Coe e tome morno, sem açúcar.</p></div></article>
+    </div>
+    <p class="pm-aviso">Se perceber gases ou barriga estufada depois do chá, me avise: nesta fase, a gente pode trocar por chá de hortelã-pimenta.</p>
+
+    <h3 style="margin-top:26px;font-size:26px">Higiene do sono</h3>
+    <p class="small muted" style="margin-top:4px">Toque para marcar o que já faz. Fica salvo neste celular.</p>
+    <ul class="check" id="pm-sono">
+      <li><label><input type="checkbox" data-k="acordar"><span><b>Acorde no mesmo horário</b> todos os dias, até no fim de semana, e pegue 10 a 15 minutos de sol de manhã.</span></label></li>
+      <li><label><input type="checkbox" data-k="cafe"><span><b>Café só até as 14h.</b> Depois disso, ele ainda está no corpo na hora de dormir.</span></label></li>
+      <li><label><input type="checkbox" data-k="cochilo"><span><b>Cochilo de no máximo 20 minutos</b>, e antes das 15h.</span></label></li>
+      <li><label><input type="checkbox" data-k="jantar"><span><b>Lanche da noite até as 19h30</b>, para não deitar de estômago cheio.</span></label></li>
+      <li><label><input type="checkbox" data-k="cha"><span><b>20h30: chá e luz baixa.</b> Apague as luzes fortes da casa e deixe só um abajur.</span></label></li>
+      <li><label><input type="checkbox" data-k="telas"><span><b>Celular e TV longe 1 hora antes de deitar.</b> Troque por banho morno, leitura leve ou alongamento.</span></label></li>
+      <li><label><input type="checkbox" data-k="quarto"><span><b>Quarto escuro, silencioso e fresco.</b> Cortina fechada e celular fora do quarto ou virado para baixo.</span></label></li>
+      <li><label><input type="checkbox" data-k="deitar"><span><b>Deite às 22h30.</b> Na licença, dá para dormir até as 6h: são 7h30 de sono.</span></label></li>
+      <li><label><input type="checkbox" data-k="respirar"><span><b>Na cama, respire devagar:</b> puxe o ar em 4 tempos, segure em 4 e solte em 6. Repita 5 vezes.</span></label></li>
+      <li><label><input type="checkbox" data-k="levantar"><span><b>Sem sono depois de 20 minutos?</b> Levante, vá para outro cômodo com luz baixa e só volte quando o sono vier.</span></label></li>
+    </ul>
+  </section>
+
+  <section id="p-dia">
+    <p class="eyebrow">Na licença</p>
+    <h2>O seu <em>dia</em></h2>
+    <ul class="pm-day">
+      <li><b>6h</b><span>Acordar</span><small>Copo de água e 10 a 15 minutos de sol.</small></li>
+      <li><b>7h</b><span>Café da manhã</span><small>Com o probiótico. Depois, tente ir ao banheiro com calma, no mesmo horário todo dia.</small></li>
+      <li><b>Manhã</b><span>Movimento</span><small>Caminhada de 20 a 30 minutos. Ajuda o intestino e o sono.</small></li>
+      <li><b>12h</b><span>Almoço</span><small>Comece pela salada. Coma sentada e devagar.</small></li>
+      <li><b>16h</b><span>Lanche</span><small>Uma opção prática, com proteína.</small></li>
+      <li><b>19h30</b><span>Lanche da noite</span><small>Um dos três sanduíches.</small></li>
+      <li><b>20h30</b><span>Chá calmante</span><small>Luz baixa e o celular começa a ir embora.</small></li>
+      <li><b>22h30</b><span>Dormir</span><small>Quarto escuro e fresco.</small></li>
+      <li><b>O dia todo</b><span>Água</span><small>2 litros. Com mais fibra no prato, a água é o que faz o intestino andar.</small></li>
+    </ul>
+  </section>
+
+  <section id="p-lembrar">
+    <p class="eyebrow">Fase 1 · low FODMAP</p>
+    <h2>Para <em>lembrar</em></h2>
+    <div class="pm-rules">
+      <div class="pm-rule go"><h3>O que é esta fase</h3><p>Por 4 a 6 semanas, saem os alimentos que mais fermentam no intestino. Depois, a gente traz um de cada vez de volta e vê como o seu corpo reage. Não é para sempre.</p><a class="ver" href="https://marlualeite.github.io/ferramentasnutri2026/manual-dos-fodmaps/">Abrir o manual dos FODMAPs</a></div>
+      <div class="pm-rule out"><h3>Fica fora por enquanto</h3><p>Pão, biscoito e macarrão de trigo (inclusive Rap10 de trigo), feijão comum, cebola e alho, leite e iogurte comuns, mel, maçã, pera, manga, melancia, castanha de caju, café solúvel e adoçantes terminados em "ol" (sorbitol, xilitol, maltitol).</p></div>
+      <div class="pm-rule"><h3>Sabor sem alho e cebola</h3><p>Aqueça o azeite com alho amassado por 2 a 3 minutos e retire o alho: o sabor fica no azeite. Use a parte verde da cebolinha, salsinha, coentro, páprica, cúrcuma e limão.</p></div>
+      <div class="pm-rule"><h3>Leite e queijos</h3><p>Use leite, iogurte e requeijão zero lactose. Queijos firmes, como muçarela, prato e parmesão, têm pouca lactose e estão liberados.</p></div>
+      <div class="pm-rule go"><h3>Intestino preso</h3><p>Fibra todo dia: aveia, chia ou linhaça, kiwi, legumes e batata com casca. Mas fibra sem água trava. Beba 2 litros e caminhe.</p></div>
+      <div class="pm-rule"><h3>O cafezinho</h3><p>Coado ou expresso, sem problema. O açúcar sai aos poucos: 1 colher de chá, depois ½, depois sem. O paladar se acostuma em 2 a 3 semanas.</p></div>
+      <div class="pm-rule out"><h3>Frituras e suco adoçado</h3><p>Prefira assado, grelhado, cozido ou na air fryer. Para beber, água, água com limão ou chá gelado sem açúcar.</p></div>
+      <div class="pm-rule"><h3>Quando o trigo voltar</h3><p>Pão e Rap10 integrais de verdade: no rótulo, o primeiro ingrediente tem que ser "farinha de trigo integral". Se aparecer "farinha de trigo enriquecida" primeiro, é pão branco com cor.</p></div>
+    </div>
+  </section>
+
+  <section id="p-receitas">
+    <p class="eyebrow">Para a semana</p>
+    <h2>Suas <em>receitas</em></h2>
+    <p class="lead">Faça no fim de semana e guarde. O pão fatiado vai para o congelador, e os mini hambúrgueres também.</p>
+    <div id="pm-rec"></div>
+  </section>
+
+  <section id="p-materiais">
+    <p class="eyebrow">Tudo num lugar só</p>
+    <h2>Seus <em>materiais</em></h2>
+    <div class="pm-manuais">
+      <a class="pm-manual" href="https://marlualeite.github.io/ferramentasnutri2026/manual-dos-fodmaps/"><span><b>Manual dos FODMAPs</b><small>O que são, como reintroduzir e uma lista de alimentos com busca</small></span><i aria-hidden="true">→</i></a>
+      <a class="pm-manual" href="#exames" data-aba="exames"><span><b>Seus exames</b><small>Novembro e dezembro explicados, e o que fazer com eles</small></span><i aria-hidden="true">→</i></a>
+      <a class="pm-manual" href="#corpo" data-aba="corpo"><span><b>Sua avaliação física</b><small>Bioimpedância de 17/12, metas e como se pesar</small></span><i aria-hidden="true">→</i></a>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="painel" id="tab-exames" role="tabpanel" aria-labelledby="t-exames" hidden>
 <nav class="nav" aria-label="Seções">
   <div class="wrap" id="nav">
     <a href="#resumo">Resumo</a><a href="#dez">Dezembro</a><a href="#nov">Novembro</a><a href="#juntos">Juntando tudo</a><a href="#plano">O que fazer</a><a href="#passos">Próximos passos</a><a href="#acompanhamento">Acompanhamento</a>
@@ -558,7 +810,7 @@ const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersec
   on && nv.scrollTo({left: on.offsetLeft - 24, behavior:'smooth'});
 } }, {rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('#tab-exames section[id]').forEach(s => io.observe(s));
-const painéis = {exames: document.getElementById('tab-exames'), corpo: document.getElementById('tab-corpo')};
+const painéis = {plano: document.getElementById('tab-plano'), exames: document.getElementById('tab-exames'), corpo: document.getElementById('tab-corpo')};
 function abrirAba(qual, rolar){
   for (const [k, el] of Object.entries(painéis)) {
     el.hidden = k !== qual;
@@ -566,22 +818,143 @@ function abrirAba(qual, rolar){
   }
   if (rolar) window.scrollTo({top: document.querySelector('.tabs').offsetTop, behavior: 'smooth'});
 }
+document.getElementById('t-plano').addEventListener('click', () => { abrirAba('plano', true); history.replaceState(null, '', '#plano'); });
+document.querySelectorAll('[data-aba]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrirAba(a.dataset.aba, true); history.replaceState(null, '', '#' + a.dataset.aba); }));
 document.getElementById('t-exames').addEventListener('click', () => { abrirAba('exames', true); history.replaceState(null, '', '#exames'); });
 document.getElementById('t-corpo').addEventListener('click', () => { abrirAba('corpo', true); history.replaceState(null, '', '#corpo'); });
+function alvoPlano(h){ const a = document.getElementById(h); return a && painéis.plano.contains(a); }
 function pelaHash(){
   const h = location.hash.slice(1); if (!h) return;
-  if (h === 'corpo' || h === 'exames') return abrirAba(h, false);
+  if (h === 'corpo' || h === 'exames' || h === 'plano') return abrirAba(h, false);
+  if (alvoPlano(h)) return abrirAba('plano', false);
   const alvo = document.getElementById(h);
   if (alvo && painéis.corpo.contains(alvo)) abrirAba('corpo', false);
   else if (alvo && painéis.exames.contains(alvo)) abrirAba('exames', false);
 }
 pelaHash(); window.addEventListener('hashchange', pelaHash);
 
+const links3 = [...document.querySelectorAll('#nav3 a')];
+const io3 = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { links3.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id)); const on = links3.find(l => l.classList.contains('on')); const nv = document.getElementById('nav3'); on && nv.scrollTo({left: on.offsetLeft - 24, behavior:'smooth'}); } }, {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('#tab-plano section[id]').forEach(s => io3.observe(s));
 const links2 = [...document.querySelectorAll('#nav2 a')];
 const io2 = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) {
   links2.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
 } }, {rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('#tab-corpo section[id]').forEach(s => io2.observe(s));
+
+{
+const G={prot:["Proteína","--g-prot"],carb:["Carboidrato","--g-carb"],leg:["Legumes e salada","--g-leg"],fruta:["Fruta","--g-fruta"],gord:["Gordura boa e fibra","--g-gord"],liq:["Bebida","--g-liq"]};
+const col=k=>`var(${G[k][1]})`;
+const esc2=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PX=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
+
+const SW={
+ prot:{t:"Proteínas",base:"Em vez de 1 filé médio de frango (150 g)",i:[["Carne moída de patinho ou acém","5 col. sopa cheias · 130 g"],["Tilápia, merluza ou pescada","1 filé grande · 170 g"],["Sobrecoxa sem pele, assada","2 unidades · 150 g"],["Lombo suíno","1 fatia grande · 120 g"],["Sardinha em lata, escorrida + 1 ovo","1 lata + 1 ovo"],["Ovos","4 unidades"]],note:"As mais em conta: ovo, frango, sardinha, carne moída e lombo. Sempre grelhado, assado ou cozido."},
+ carb:{t:"Carboidratos",base:"Em vez de 4 col. sopa de arroz (100 g)",i:[["Batata inglesa, com casca","1 média · 150 g"],["Abóbora cabotiá","1½ xícara"],["Batata-doce + arroz","½ xícara + 2 col. sopa"],["Mandioca cozida","1 pedaço médio · 80 g"],["Macarrão de arroz cozido","¾ xícara"],["Cuscuz de milho","1 pedaço médio"],["Quinoa cozida","½ xícara"]],note:"A batata-doce tem limite nesta fase: até ½ xícara por refeição."},
+ leg:{t:"Legumes e salada",base:"Troque entre si, à vontade",i:[["Cenoura, abobrinha, chuchu, berinjela","1 xícara"],["Vagem","até 15 vagens"],["Espinafre refogado","3 col. sopa"],["Pimentão vermelho","½ xícara"],["Alface, rúcula, tomate, pepino","à vontade"]],note:"Ficam fora agora: cebola, alho, couve-flor, cogumelos, aspargo e o talo do brócolis (os floretes podem, até ¾ de xícara)."},
+ fruta:{t:"Frutas",base:"1 porção, no lugar de qualquer fruta",i:[["Melão","1 fatia média"],["Mamão","1 xícara picado"],["Uva","1 xícara"],["Morango","5 a 7 unidades"],["Kiwi (ótimo para o intestino)","2 unidades"],["Laranja ou tangerina","1 média"],["Banana firme, sem pintas","1 pequena"],["Abacaxi","1 xícara"]],note:"Ficam fora agora: maçã, pera, manga, melancia e banana madura."},
+ gord:{t:"Gorduras boas e fibras",base:"1 porção, no lugar de outra",i:[["Azeite","1 col. sopa"],["Abacate ou guacamole","2 col. sopa"],["Chia ou linhaça","1 col. sopa"],["Aveia em flocos","2 col. sopa"],["Castanha-do-pará","2 unidades"],["Nozes","5 metades"],["Amendoim sem sal","1 col. sopa"]],note:"Castanha de caju e pistache voltam na reintrodução."},
+ pao:{t:"Pães",base:"Em vez de 2 fatias do pão caseiro",i:[["Tapioca","1 média · 3 col. sopa de goma"],["Crepioca (1 ovo + 2 col. sopa de goma)","1 unidade"],["Pão de milho caseiro","2 fatias finas"],["Rap ou tortilha sem trigo","1 unidade"]],note:"Pão de trigo e Rap10 de trigo ficam para a reintrodução. No rótulo, procure \"sem glúten\" e confira se não tem cebola, alho ou inulina."}
+};
+
+const MEALS=[
+ {id:"p-cafe",name:"Café da manhã",time:"7h",sw:["prot","fruta","gord","pao"],note:"Sem muita fome cedo? Comece pelos ovos e pelo café, e deixe a fruta com aveia para as 9h. O probiótico vai aqui.",opts:[
+  {t:"Ovos mexidos com fruta e aveia",ph:10934498,i:[["prot","Ovos mexidos","3 unidades"],["prot","Queijo muçarela ralado por cima","1 col. sopa"],["fruta","Melão, mamão ou uva","1 vasilha pequena"],["gord","Aveia em flocos","2 col. sopa"],["gord","Chia ou linhaça","1 col. sopa"],["gord","Castanha-do-pará","2 unidades"],["liq","Café coado","1 xícara"]],tip:"A aveia e a chia vão por cima da fruta. Café com ½ col. chá de açúcar, diminuindo aos poucos."},
+  {t:"Ovos com pão caseiro",ph:19842428,i:[["prot","Ovos mexidos","2 unidades"],["prot","Queijo muçarela","1 fatia"],["carb","Pão caseiro sem glúten","1 fatia"],["fruta","Mamão","1 xícara"],["gord","Chia","1 col. sopa"],["liq","Café coado","1 xícara"]]},
+  {t:"Crepioca de queijo",ph:11094180,i:[["prot","Ovos","2 unidades"],["carb","Goma de tapioca","2 col. sopa"],["prot","Queijo muçarela","1 fatia"],["fruta","Uva ou melão","1 xícara"],["gord","Aveia + chia na fruta","2 + 1 col. sopa"],["liq","Café coado","1 xícara"]],tip:"Bata o ovo com a goma, despeje na frigideira untada e recheie com o queijo."}
+ ]},
+ {id:"p-almoco",name:"Almoço",time:"12h",sw:["prot","carb","leg","gord"],note:"Monte o prato assim: metade de salada e legumes, um quarto de proteína e um quarto de carboidrato. Comece pela salada. O feijão comum dá uma pausa nesta fase: a lentilha lavada entra no lugar, em pouca quantidade.",opts:[
+  {t:"Frango, arroz e lentilha",ph:21822134,i:[["prot","Frango grelhado ou desfiado","1 filé médio · 150 g"],["carb","Arroz branco ou integral","4 col. sopa"],["carb","Lentilha cozida, bem lavada","3 col. sopa"],["leg","Legumes assados","1 xícara"],["leg","Alface, tomate e pepino","à vontade"],["gord","Abacate na salada","2 col. sopa"],["gord","Azeite","1 col. sopa"]],tip:"Tempere com o azeite aromatizado com alho, sem o alho. Receita em \"Para lembrar\"."},
+  {t:"Carne moída com batata",ph:34429592,i:[["prot","Carne moída de patinho","5 col. sopa cheias"],["carb","Batata inglesa cozida, com casca","1 média"],["leg","Abobrinha e cenoura refogadas","1 xícara"],["leg","Salada verde","à vontade"],["gord","Guacamole sem cebola","2 col. sopa"],["gord","Azeite","1 col. sobremesa"]]},
+  {t:"Peixe com abóbora e arroz",ph:19239119,i:[["prot","Tilápia ou merluza assada","1 filé grande"],["carb","Abóbora cabotiá assada","1 xícara"],["carb","Arroz","3 col. sopa"],["leg","Vagem e cenoura","1 xícara"],["leg","Salada verde e tomate","à vontade"],["gord","Azeite","1 col. sopa"]]},
+  {t:"Sobrecoxa com batata-doce",ph:792027,i:[["prot","Sobrecoxa sem pele, assada","2 unidades"],["carb","Batata-doce assada","½ xícara"],["carb","Arroz","2 col. sopa"],["leg","Chuchu e espinafre","1 xícara"],["leg","Salada verde","à vontade"],["gord","Abacate","2 col. sopa"]],tip:"A batata-doce tem limite nesta fase: ½ xícara por refeição."}
+ ]},
+ {id:"p-lanche",name:"Lanche da tarde",time:"16h",sw:["prot","fruta","gord"],note:"Combinações práticas, sem fogão. Deixe os ovos cozidos prontos na geladeira, para até 4 dias.",opts:[
+  {t:"Iogurte batido com fruta",ph:29516115,i:[["prot","Iogurte natural desnatado zero lactose","1 pote · 170 g"],["fruta","Morango ou banana firme","5 a 7 ou ½"],["gord","Chia","1 col. sopa"],["prot","Queijo muçarela à parte","1 fatia"]],tip:"Pode bater no liquidificador ou só misturar a fruta picada."},
+  {t:"Ovos cozidos com fruta",ph:4725734,i:[["prot","Ovos cozidos","2 unidades"],["fruta","Kiwi ou laranja","2 ou 1"],["gord","Castanha-do-pará","1 unidade"]]},
+  {t:"Queijo com fruta",ph:8743831,i:[["prot","Queijo muçarela ou prato","2 fatias"],["fruta","Uva ou mamão","1 xícara"],["gord","Nozes","5 metades"]],tip:"Sem mel nesta fase."},
+  {t:"Pão de frigideira com queijo",ph:7129733,i:[["prot","Ovo","1 unidade"],["carb","Goma de tapioca","2 col. sopa"],["prot","Queijo ralado","1 col. sopa"],["fruta","Kiwi ou morango","1 porção"]],tip:"Misture o ovo, a goma e o queijo e doure dos dois lados na frigideira untada."}
+ ]},
+ {id:"p-noite",name:"Lanche da noite",time:"19h30",sw:["prot","pao","leg"],note:"Três sanduíches naturais para girar na semana. O pão é o caseiro sem glúten, de arroz ou de milho (receitas abaixo).",opts:[
+  {t:"Sanduíche de frango",ph:31985792,i:[["carb","Pão caseiro sem glúten","2 fatias"],["prot","Patê de frango","4 col. sopa"],["leg","Cenoura ralada","3 col. sopa"],["leg","Alface e tomate","à vontade"]]},
+  {t:"Sanduíche de sardinha",ph:20141098,i:[["carb","Pão caseiro sem glúten","2 fatias"],["prot","Patê de sardinha","1 lata"],["leg","Cenoura ralada","3 col. sopa"],["leg","Alface e pepino","à vontade"]]},
+  {t:"Mini hambúrguer caseiro",ph:5446516,i:[["prot","Mini hambúrguer de patinho","2 unidades"],["prot","Queijo muçarela","1 fatia"],["carb","Pão caseiro sem glúten ou tapioca","2 fatias ou 1"],["leg","Alface, tomate e cenoura","à vontade"]],tip:"Para beber: água, água com limão ou o chá. Suco adoçado e refrigerante ficam de lado."}
+ ]}
+];
+
+const REC=[
+ {t:"Pão de liquidificador de farinha de arroz",s:"Rende 1 forma · 12 fatias",ing:["3 ovos","½ xícara de iogurte zero lactose (ou água)","3 col. sopa de azeite","1 xícara de farinha de arroz","½ xícara de polvilho doce","2 col. sopa de chia ou linhaça","1 col. sopa de psyllium (opcional, deixa mais macio)","1 col. chá de sal","1 col. sopa de fermento químico"],modo:["Bata no liquidificador os ovos, o iogurte e o azeite.","Junte a farinha, o polvilho, a chia, o psyllium e o sal e bata até ficar liso.","Misture o fermento com uma colher.","Asse em forma untada a 180 °C por 35 a 40 minutos.","Espere esfriar para fatiar. Congele em fatias."]},
+ {t:"Pão de milho sem glúten",s:"Rende 1 forma · 12 fatias",ing:["1 xícara de fubá","½ xícara de farinha de arroz","3 ovos","¾ xícara de leite zero lactose","¼ xícara de azeite","2 col. sopa de chia","1 col. chá de sal","1 col. sopa de fermento químico"],modo:["Misture os ovos, o leite e o azeite.","Junte o fubá, a farinha de arroz, a chia e o sal.","Misture o fermento por último.","Asse a 180 °C por 35 minutos, até dourar."]},
+ {t:"Patê de frango",s:"Para 3 sanduíches",ing:["1 xícara de frango cozido e desfiado","2 col. sopa de requeijão ou iogurte zero lactose","2 col. sopa de cenoura ralada","Cebolinha (só a parte verde) e salsinha","Sal e gotas de limão"],modo:["Misture tudo com um garfo. Guarde na geladeira por até 3 dias."]},
+ {t:"Patê de sardinha",s:"Para 1 sanduíche",ing:["1 lata de sardinha, escorrida","1 col. sopa de requeijão zero lactose","Limão, salsinha e cebolinha (parte verde)"],modo:["Amasse a sardinha com o requeijão e tempere."]},
+ {t:"Mini hambúrguer de patinho",s:"Rende 8 unidades",ing:["500 g de patinho moído","1 ovo","2 col. sopa de aveia","3 col. sopa de cenoura ralada fininha","Sal, páprica, salsinha e cebolinha (parte verde)"],modo:["Misture tudo e modele 8 discos.","Grelhe na frigideira ou asse na air fryer a 200 °C por 12 minutos.","Congele separados por papel-manteiga."]},
+ {t:"Guacamole sem cebola e alho",s:"2 porções",ing:["4 col. sopa de abacate amassado","1 tomate pequeno, sem sementes, picado","Suco de ½ limão","Coentro ou cebolinha (parte verde)","Sal e 1 fio de azeite"],modo:["Misture tudo na hora de comer, para não escurecer."]},
+ {t:"Azeite aromatizado com alho",s:"Para temperar a semana",ing:["½ xícara de azeite","3 dentes de alho amassados"],modo:["Aqueça o azeite com o alho em fogo baixo por 2 a 3 minutos, sem deixar dourar.","Coe e descarte o alho: o sabor fica no azeite, sem os FODMAPs.","Guarde na geladeira e use em 4 dias."]}
+];
+
+const SUP=[
+ ["probio","7h · no café da manhã","Probiótico · 4 bilhões de UFC","Complexo Probiótico Oficial Farma: 1 cápsula por dia, no café da manhã."],
+ ["agua","O dia todo","Água · 2 litros","Uma garrafa de 1 litro de manhã e outra à tarde."],
+ ["cha","20h30","Chá calmante","Mamãe Serena ou camomila com maracujá, com a luz baixa."]
+];
+
+document.getElementById("pm-legend").innerHTML=Object.values(G).map(([n,v])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join("");
+const swapHTML=k=>{const s=SW[k];return `<div class="pm-swap"><h4><i style="background:${s===SW.pao?col("carb"):col(k)}"></i>${s.t}</h4><p class="base">${esc2(s.base)}</p><ul>${s.i.map(([f,q])=>`<li><span>${esc2(f)}</span><em>${esc2(q)}</em></li>`).join("")}</ul>${s.note?`<p class="note">${esc2(s.note)}</p>`:""}</div>`};
+const WIDE=matchMedia("(min-width:720px)").matches;
+document.getElementById("pm-meals").innerHTML=MEALS.map(m=>`
+<section id="${m.id}">
+  <div class="pm-head"><h2>${esc2(m.name)}</h2><span class="pm-time">${m.time}</span></div>
+  <p class="lead" style="margin-top:6px">${esc2(m.note)}</p>
+  <div class="pm-row">${m.opts.map((o,n)=>`
+    <article class="pm-card">
+      <div class="pm-ph"><img src="${PX(o.ph)}" alt="${esc2(o.t)}" loading="lazy" referrerpolicy="no-referrer"><span class="pm-opt">Opção ${n+1}</span></div>
+      <div class="pm-body"><h3>${esc2(o.t)}</h3>
+        <ul class="pm-items">${o.i.map(([g,f,q])=>`<li><i style="background:${col(g)}"></i><span>${esc2(f)}</span><em>${esc2(q)}</em></li>`).join("")}</ul>
+        ${o.tip?`<p class="pm-tip">${esc2(o.tip)}</p>`:""}</div>
+    </article>`).join("")}</div>
+  <details class="pm-trocas"${WIDE?" open":""}><summary>Trocas do ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}</summary><div class="pm-swaps">${m.sw.map(swapHTML).join("")}</div></details>
+</section>`).join("");
+
+document.getElementById("pm-rec").innerHTML=REC.map(r=>`<details class="pm-rec"><summary><span>${esc2(r.t)}<small>${esc2(r.s)}</small></span></summary><div class="pm-recbody"><h4>Ingredientes</h4><ul>${r.ing.map(x=>`<li>${esc2(x)}</li>`).join("")}</ul><h4>Modo de preparo</h4><ol>${r.modo.map(x=>`<li>${esc2(x)}</li>`).join("")}</ol></div></details>`).join("");
+
+/* semana */
+const DN=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const now=new Date(),ti=(now.getDay()+6)%7;
+const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-ti).toLocaleDateString("sv-SE");
+const SK="valeria-semana";let st={};
+try{const v=JSON.parse(localStorage.getItem(SK)||"{}");if(v.w===mon)st=v.c||{}}catch(e){}
+document.getElementById("pm-days").innerHTML=DN.map((d,i)=>`<span class="${i===ti?"hoje":""}">${i===ti?"Hoje":d}</span>`).join("");
+let last="";
+document.getElementById("pm-suprows").innerHTML=SUP.map(([id,slot,name,how])=>{const h=slot!==last?`<p class="eyebrow" style="margin:14px 0 0">${esc2(slot)}</p>`:"";last=slot;
+ return h+`<div class="pm-srow"><div><strong>${esc2(name)}</strong><small>${esc2(how)}</small></div>${DN.map((d,i)=>`<label title="${d}"><input type="checkbox" data-k="${id}-${i}" class="${i===ti?"hoje":""}" aria-label="${esc2(name)}: ${d}"></label>`).join("")}</div>`}).join("");
+const bx=[...document.querySelectorAll("#pm-suprows input")];
+const cnt=()=>{document.getElementById("pm-hoje").textContent=`${bx.filter(b=>b.checked&&b.dataset.k.endsWith("-"+ti)).length} de ${SUP.length}`};
+const sv=()=>{try{localStorage.setItem(SK,JSON.stringify({w:mon,c:st}))}catch(e){}};
+for(const b of bx){b.checked=!!st[b.dataset.k];b.addEventListener("change",()=>{st[b.dataset.k]=b.checked;sv();cnt()})}
+document.getElementById("pm-reset").addEventListener("click",()=>{st={};bx.forEach(b=>b.checked=false);sv();cnt()});
+cnt();
+
+/* checklist do sono */
+const SN="valeria-sono";let sn={};try{sn=JSON.parse(localStorage.getItem(SN)||"{}")}catch(e){}
+document.querySelectorAll("#pm-sono input").forEach(i=>{i.checked=!!sn[i.dataset.k];i.addEventListener("change",()=>{sn[i.dataset.k]=i.checked;try{localStorage.setItem(SN,JSON.stringify(sn))}catch(e){}})});
+/* lista de compras */
+const COMPRAS=[
+ ["Hortifruti",[["Melão","1 pequeno"],["Mamão formosa","1 ou 2 papaias"],["Uva","500 g"],["Morango","1 caixa"],["Kiwi","6 unidades"],["Laranja","4 unidades"],["Banana (bem firme)","3 unidades"],["Abacate","1 médio"],["Limão","6 unidades"],["Cenoura","1 kg"],["Abobrinha","3 unidades"],["Chuchu","2 unidades"],["Berinjela","1 unidade"],["Vagem","200 g"],["Espinafre","1 maço"],["Abóbora cabotiá","½ unidade"],["Batata inglesa","1 kg"],["Batata-doce","2 pequenas"],["Tomate","6 unidades"],["Pepino","3 unidades"],["Alface e rúcula","1 pé + 1 maço"],["Cebolinha, salsinha e coentro","1 maço de cada"],["Alho (só para o azeite)","1 cabeça"]]],
+ ["Açougue e peixaria",[["Peito de frango","1 kg"],["Patinho moído","1 kg"],["Filé de tilápia ou merluza","2 filés · 350 g"],["Sobrecoxa sem pele","4 unidades"]]],
+ ["Ovos e frios",[["Ovos","2½ dúzias"],["Queijo muçarela","300 g"],["Queijo parmesão ralado","1 pacote pequeno"]]],
+ ["Zero lactose",[["Iogurte natural desnatado zero lactose","4 potes"],["Requeijão zero lactose","1 copo"],["Leite zero lactose (para o pão de milho)","1 litro"]]],
+ ["Mercearia",[["Arroz","conferir em casa"],["Lentilha","500 g"],["Sardinha em lata","3 latas"],["Aveia em flocos","250 g"],["Chia","150 g"],["Linhaça","150 g"],["Castanha-do-pará","100 g"],["Nozes","100 g"],["Farinha de arroz","500 g"],["Polvilho doce","500 g"],["Fubá","500 g"],["Goma de tapioca","500 g"],["Fermento químico","1 lata"],["Azeite extra virgem","1 garrafa"],["Café em pó (não solúvel)","conferir em casa"],["Páprica e cúrcuma","1 de cada"]]],
+ ["Chás e suplemento",[["Leão Fases Mamãe Serena","1 caixa · 10 sachês"],["Chá de camomila com maracujá","1 caixa"],["Complexo Probiótico Oficial Farma","1 frasco · 60 cápsulas"]]]
+];
+const CK="valeria-compras";let ck={};try{ck=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){}
+document.getElementById("pm-compras").innerHTML=COMPRAS.map(([g,its],gi)=>`<div class="pm-cgrp"><h3>${esc2(g)}</h3>${its.map(([n,q],ii)=>`<label><input type="checkbox" data-k="${gi}-${ii}"><span>${esc2(n)}</span><em>${esc2(q)}</em></label>`).join("")}</div>`).join("");
+const cbx=[...document.querySelectorAll("#pm-compras input")];
+const ccnt=()=>{document.getElementById("pm-ccount").textContent=`${cbx.filter(b=>b.checked).length} de ${cbx.length}`};
+for(const b of cbx){b.checked=!!ck[b.dataset.k];b.addEventListener("change",()=>{ck[b.dataset.k]=b.checked;try{localStorage.setItem(CK,JSON.stringify(ck))}catch(e){}ccnt()})}
+document.getElementById("pm-creset").addEventListener("click",()=>{ck={};cbx.forEach(b=>b.checked=false);try{localStorage.setItem(CK,"{}")}catch(e){}ccnt()});
+ccnt();
+}
+
 </script>
 </body>
 </html>
