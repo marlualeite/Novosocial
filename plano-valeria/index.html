@@ -279,7 +279,7 @@ details.pm-rec[open] summary::after{content:"–"}
 <div class="painel" id="tab-plano" role="tabpanel" aria-labelledby="t-plano">
 <nav class="nav" aria-label="Seções do plano alimentar">
   <div class="wrap" id="nav3">
-    <a href="#p-inicio">Como usar</a><a href="#p-sup">Suplemento</a><a href="#p-cafe">Café 7h</a><a href="#p-almoco">Almoço 12h</a><a href="#p-lanche">Lanche 16h</a><a href="#p-noite">Noite 19h30</a><a href="#p-semana">Semana pronta</a><a href="#p-compras">Compras</a><a href="#p-sono">Chá e sono</a><a href="#p-dia">Seu dia</a><a href="#p-lembrar">Para lembrar</a><a href="#p-receitas">Receitas</a><a href="#p-materiais">Materiais</a>
+    <a href="#p-inicio">Como usar</a><a href="#p-sup">Suplementos</a><a href="#p-cafe">Café 7h</a><a href="#p-almoco">Almoço 12h</a><a href="#p-lanche">Lanche 16h</a><a href="#p-noite">Noite 19h30</a><a href="#p-semana">Semana pronta</a><a href="#p-compras">Compras</a><a href="#p-sono">Chá e sono</a><a href="#p-dia">Seu dia</a><a href="#p-lembrar">Para lembrar</a><a href="#p-receitas">Receitas</a><a href="#p-materiais">Materiais</a>
   </div>
 </nav>
 
@@ -308,7 +308,12 @@ details.pm-rec[open] summary::after{content:"–"}
     <div class="pm-sup">
       <div class="pm-days" id="pm-days" aria-hidden="true"></div>
       <div id="pm-suprows"></div>
-      <div class="pm-supfoot"><span>Hoje: <b id="pm-hoje">0 de 3</b></span><button type="button" class="pm-btn" id="pm-reset">Limpar a semana</button></div>
+      <div class="pm-supfoot"><span>Hoje: <b id="pm-hoje">0 de 4</b></span><button type="button" class="pm-btn" id="pm-reset">Limpar a semana</button></div>
+    </div>
+    <div class="pm-rules" style="margin-top:14px">
+      <div class="pm-rule go"><h3>Chlorella: para o colesterol</h3><p>É uma alga verde em cápsula. Nos estudos com colesterol alto, ajudou a baixar o colesterol total e o LDL. A dose que mais funcionou foi de até 1,5 g por dia, por pelo menos 8 semanas. Ela ajuda, mas não substitui a alimentação nem a avaliação do seu médico.</p></div>
+      <div class="pm-rule"><h3>Marcas que servem</h3><p><b>Unilife</b> Clorella 500 mg: 3 cápsulas.<br><b>Puravida</b> Clorella Orgânica 500 mg: 3 tabletes.<br><b>Tiaraju</b> Chlorella 400 mg: 4 cápsulas.<br>Compre a que achar pelo melhor preço. No rótulo, só chlorella, sem outras ervas misturadas.</p></div>
+      <div class="pm-rule out"><h3>Fique atenta</h3><p>No começo, pode dar gases e deixar as fezes esverdeadas: por isso a dose sobe aos poucos. Se a barriga estufar muito, volte para a dose anterior e me avise. Conte ao seu médico que está tomando.</p></div>
     </div>
   </section>
 
@@ -894,6 +899,7 @@ const REC=[
 
 const SUP=[
  ["probio","7h · no café da manhã","Probiótico · 4 bilhões de UFC","Complexo Probiótico Oficial Farma: 1 cápsula por dia, no café da manhã."],
+ ["chlorella","12h · no almoço","Chlorella · 1,5 g (3 cápsulas de 500 mg)","Semana 1: 1 cápsula. Semana 2: 2 cápsulas. Da semana 3 em diante: 3 cápsulas, sempre no almoço, com água."],
  ["agua","O dia todo","Água · 2 litros","Uma garrafa de 1 litro de manhã e outra à tarde."],
  ["cha","20h30","Chá calmante","Mamãe Serena ou camomila com maracujá, com a luz baixa."]
 ];
@@ -944,7 +950,7 @@ const COMPRAS=[
  ["Ovos e frios",[["Ovos","2½ dúzias"],["Queijo muçarela","300 g"],["Queijo parmesão ralado","1 pacote pequeno"]]],
  ["Zero lactose",[["Iogurte natural desnatado zero lactose","4 potes"],["Requeijão zero lactose","1 copo"],["Leite zero lactose (para o pão de milho)","1 litro"]]],
  ["Mercearia",[["Arroz","conferir em casa"],["Lentilha","500 g"],["Sardinha em lata","3 latas"],["Aveia em flocos","250 g"],["Chia","150 g"],["Linhaça","150 g"],["Castanha-do-pará","100 g"],["Nozes","100 g"],["Farinha de arroz","500 g"],["Polvilho doce","500 g"],["Fubá","500 g"],["Goma de tapioca","500 g"],["Fermento químico","1 lata"],["Azeite extra virgem","1 garrafa"],["Café em pó (não solúvel)","conferir em casa"],["Páprica e cúrcuma","1 de cada"]]],
- ["Chás e suplemento",[["Leão Fases Mamãe Serena","1 caixa · 10 sachês"],["Chá de camomila com maracujá","1 caixa"],["Complexo Probiótico Oficial Farma","1 frasco · 60 cápsulas"]]]
+ ["Chás e suplemento",[["Leão Fases Mamãe Serena","1 caixa · 10 sachês"],["Chá de camomila com maracujá","1 caixa"],["Complexo Probiótico Oficial Farma","1 frasco · 60 cápsulas"],["Chlorella 500 mg (Unilife, Puravida) ou 400 mg (Tiaraju)","1 frasco"]]]
 ];
 const CK="valeria-compras";let ck={};try{ck=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){}
 document.getElementById("pm-compras").innerHTML=COMPRAS.map(([g,its],gi)=>`<div class="pm-cgrp"><h3>${esc2(g)}</h3>${its.map(([n,q],ii)=>`<label><input type="checkbox" data-k="${gi}-${ii}"><span>${esc2(n)}</span><em>${esc2(q)}</em></label>`).join("")}</div>`).join("");
