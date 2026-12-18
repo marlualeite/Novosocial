@@ -327,10 +327,10 @@ details.pm-rec[open] summary::after{content:"–"}
     <table class="evo pm-semana">
       <thead><tr><th>Dia</th><th>Almoço</th><th>Lanche 16h</th><th>Noite</th></tr></thead>
       <tbody>
-        <tr><td>Seg</td><td>Frango e lentilha</td><td>Iogurte com fruta</td><td>Sanduíche de frango</td></tr>
+        <tr><td>Seg</td><td>Frango e feijão</td><td>Iogurte com fruta</td><td>Sanduíche de frango</td></tr>
         <tr><td>Ter</td><td>Carne moída e batata</td><td>Ovos com fruta</td><td>Mini hambúrguer</td></tr>
         <tr><td>Qua</td><td>Peixe com abóbora</td><td>Queijo com fruta</td><td>Sanduíche de sardinha</td></tr>
-        <tr><td>Qui</td><td>Frango e lentilha</td><td>Iogurte com fruta</td><td>Sanduíche de frango</td></tr>
+        <tr><td>Qui</td><td>Frango e feijão</td><td>Iogurte com fruta</td><td>Sanduíche de frango</td></tr>
         <tr><td>Sex</td><td>Sobrecoxa e batata-doce</td><td>Pão de frigideira</td><td>Mini hambúrguer</td></tr>
         <tr><td>Sáb</td><td>Carne moída e batata</td><td>Ovos com fruta</td><td>Sanduíche de sardinha</td></tr>
         <tr><td>Dom</td><td>Livre, com a regra do prato</td><td>Queijo com fruta</td><td>Sanduíche de frango</td></tr>
@@ -338,7 +338,7 @@ details.pm-rec[open] summary::after{content:"–"}
     </table>
     </div>
     <div class="pm-rules" style="margin-top:14px">
-      <div class="pm-rule go"><h3>Dia de preparo: domingo</h3><p>Asse o pão e congele em fatias. Cozinhe 6 ovos, a lentilha e o frango da semana. Modele os mini hambúrgueres e congele. Lave as folhas e pique os legumes.</p></div>
+      <div class="pm-rule go"><h3>Dia de preparo: domingo</h3><p>Asse o pão e congele em fatias. Cozinhe 6 ovos, o frango e o feijão de remolho da semana (coloque de molho no sábado). Modele os mini hambúrgueres e congele. Lave as folhas e pique os legumes.</p></div>
       <div class="pm-rule"><h3>Quarta: reforço</h3><p>Asse o peixe ou a sobrecoxa, cozinhe mais ovos e confira o que falta na geladeira.</p></div>
       <div class="pm-rule"><h3>Lembretes no celular</h3><p>Coloque alarmes para 12h, 16h, 19h30 e 20h30, com o nome da refeição. Assim a fome não pega você de surpresa.</p></div>
     </div>
@@ -405,7 +405,7 @@ details.pm-rec[open] summary::after{content:"–"}
     <h2>Para <em>lembrar</em></h2>
     <div class="pm-rules">
       <div class="pm-rule go"><h3>O que é esta fase</h3><p>Por 4 a 6 semanas, saem os alimentos que mais fermentam no intestino. Depois, a gente traz um de cada vez de volta e vê como o seu corpo reage. Não é para sempre.</p><a class="ver" href="https://marlualeite.github.io/ferramentasnutri2026/manual-dos-fodmaps/">Abrir o manual dos FODMAPs</a></div>
-      <div class="pm-rule out"><h3>Fica fora por enquanto</h3><p>Pão, biscoito e macarrão de trigo (inclusive Rap10 de trigo), feijão comum, cebola e alho, leite e iogurte comuns, mel, maçã, pera, manga, melancia, castanha de caju, café solúvel e adoçantes terminados em "ol" (sorbitol, xilitol, maltitol).</p></div>
+      <div class="pm-rule out"><h3>Fica fora por enquanto</h3><p>Pão, biscoito e macarrão de trigo (inclusive Rap10 de trigo), feijão sem o remolho de 24 horas, cebola e alho, leite e iogurte comuns, mel, maçã, pera, manga, melancia, castanha de caju, café solúvel e adoçantes terminados em "ol" (sorbitol, xilitol, maltitol).</p></div>
       <div class="pm-rule"><h3>Sabor sem alho e cebola</h3><p>Aqueça o azeite com alho amassado por 2 a 3 minutos e retire o alho: o sabor fica no azeite. Use a parte verde da cebolinha, salsinha, coentro, páprica, cúrcuma e limão.</p></div>
       <div class="pm-rule"><h3>Leite e queijos</h3><p>Use leite, iogurte e requeijão zero lactose. Queijos firmes, como muçarela, prato e parmesão, têm pouca lactose e estão liberados.</p></div>
       <div class="pm-rule go"><h3>Intestino preso</h3><p>Fibra todo dia: aveia, chia ou linhaça, kiwi, legumes e batata com casca. Mas fibra sem água trava. Beba 2 litros e caminhe.</p></div>
@@ -868,8 +868,8 @@ const MEALS=[
   {t:"Ovos com pão caseiro",ph:19842428,i:[["prot","Ovos mexidos","2 unidades"],["prot","Queijo muçarela","1 fatia"],["carb","Pão caseiro sem glúten","1 fatia"],["fruta","Mamão","1 xícara"],["gord","Chia","1 col. sopa"],["liq","Café coado","1 xícara"]]},
   {t:"Crepioca de queijo",ph:11094180,i:[["prot","Ovos","2 unidades"],["carb","Goma de tapioca","2 col. sopa"],["prot","Queijo muçarela","1 fatia"],["fruta","Uva ou melão","1 xícara"],["gord","Aveia + chia na fruta","2 + 1 col. sopa"],["liq","Café coado","1 xícara"]],tip:"Bata o ovo com a goma, despeje na frigideira untada e recheie com o queijo."}
  ]},
- {id:"p-almoco",name:"Almoço",time:"12h",sw:["prot","carb","leg","gord"],note:"Monte o prato assim: metade de salada e legumes, um quarto de proteína e um quarto de carboidrato. Comece pela salada. O feijão comum dá uma pausa nesta fase: a lentilha lavada entra no lugar, em pouca quantidade.",opts:[
-  {t:"Frango, arroz e lentilha",ph:21822134,i:[["prot","Frango grelhado ou desfiado","1 filé médio · 150 g"],["carb","Arroz branco ou integral","4 col. sopa"],["carb","Lentilha cozida, bem lavada","3 col. sopa"],["leg","Legumes assados","1 xícara"],["leg","Alface, tomate e pepino","à vontade"],["gord","Abacate na salada","2 col. sopa"],["gord","Azeite","1 col. sopa"]],tip:"Tempere com o azeite aromatizado com alho, sem o alho. Receita em \"Para lembrar\"."},
+ {id:"p-almoco",name:"Almoço",time:"12h",sw:["prot","carb","leg","gord"],note:"Monte o prato assim: metade de salada e legumes, um quarto de proteína e um quarto de carboidrato. Comece pela salada. O feijão continua, mas preparado do jeito certo: de molho por 24 horas com bicarbonato, trocando a água (receita abaixo). Isso diminui o que fermenta e dá gases.",opts:[
+  {t:"Frango, arroz e feijão",ph:21822134,i:[["prot","Frango grelhado ou desfiado","1 filé médio · 150 g"],["carb","Arroz branco ou integral","4 col. sopa"],["carb","Feijão de remolho ou lentilha lavada","½ concha"],["leg","Legumes assados","1 xícara"],["leg","Alface, tomate e pepino","à vontade"],["gord","Abacate na salada","2 col. sopa"],["gord","Azeite","1 col. sopa"]],tip:"Tempere com o azeite aromatizado com alho, sem o alho. Receita em \"Para lembrar\"."},
   {t:"Carne moída com batata",ph:34429592,i:[["prot","Carne moída de patinho","5 col. sopa cheias"],["carb","Batata inglesa cozida, com casca","1 média"],["leg","Abobrinha e cenoura refogadas","1 xícara"],["leg","Salada verde","à vontade"],["gord","Guacamole sem cebola","2 col. sopa"],["gord","Azeite","1 col. sobremesa"]]},
   {t:"Peixe com abóbora e arroz",ph:19239119,i:[["prot","Tilápia ou merluza assada","1 filé grande"],["carb","Abóbora cabotiá assada","1 xícara"],["carb","Arroz","3 col. sopa"],["leg","Vagem e cenoura","1 xícara"],["leg","Salada verde e tomate","à vontade"],["gord","Azeite","1 col. sopa"]]},
   {t:"Sobrecoxa com batata-doce",ph:792027,i:[["prot","Sobrecoxa sem pele, assada","2 unidades"],["carb","Batata-doce assada","½ xícara"],["carb","Arroz","2 col. sopa"],["leg","Chuchu e espinafre","1 xícara"],["leg","Salada verde","à vontade"],["gord","Abacate","2 col. sopa"]],tip:"A batata-doce tem limite nesta fase: ½ xícara por refeição."}
@@ -888,6 +888,7 @@ const MEALS=[
 ];
 
 const REC=[
+ {t:"Feijão de remolho",s:"Deixa o feijão mais leve para o intestino",ing:["1 xícara de feijão carioca","Água para cobrir com folga","1 col. chá de bicarbonato de sódio"],modo:["Lave o feijão e cubra com bastante água e o bicarbonato.","Deixe de molho por 24 horas na geladeira, trocando a água 3 vezes (a cada 8 horas).","Escorra, lave bem e cozinhe em água nova, sem o bicarbonato. Descarte a espuma que subir.","Tempere com o azeite aromatizado com alho, sal e cebolinha (parte verde), sem cebola e sem alho.","Congele em porções de ½ concha."]},
  {t:"Pão de liquidificador de farinha de arroz",s:"Rende 1 forma · 12 fatias",ing:["3 ovos","½ xícara de iogurte zero lactose (ou água)","3 col. sopa de azeite","1 xícara de farinha de arroz","½ xícara de polvilho doce","2 col. sopa de chia ou linhaça","1 col. sopa de psyllium (opcional, deixa mais macio)","1 col. chá de sal","1 col. sopa de fermento químico"],modo:["Bata no liquidificador os ovos, o iogurte e o azeite.","Junte a farinha, o polvilho, a chia, o psyllium e o sal e bata até ficar liso.","Misture o fermento com uma colher.","Asse em forma untada a 180 °C por 35 a 40 minutos.","Espere esfriar para fatiar. Congele em fatias."]},
  {t:"Pão de milho sem glúten",s:"Rende 1 forma · 12 fatias",ing:["1 xícara de fubá","½ xícara de farinha de arroz","3 ovos","¾ xícara de leite zero lactose","¼ xícara de azeite","2 col. sopa de chia","1 col. chá de sal","1 col. sopa de fermento químico"],modo:["Misture os ovos, o leite e o azeite.","Junte o fubá, a farinha de arroz, a chia e o sal.","Misture o fermento por último.","Asse a 180 °C por 35 minutos, até dourar."]},
  {t:"Patê de frango",s:"Para 3 sanduíches",ing:["1 xícara de frango cozido e desfiado","2 col. sopa de requeijão ou iogurte zero lactose","2 col. sopa de cenoura ralada","Cebolinha (só a parte verde) e salsinha","Sal e gotas de limão"],modo:["Misture tudo com um garfo. Guarde na geladeira por até 3 dias."]},
@@ -949,7 +950,7 @@ const COMPRAS=[
  ["Açougue e peixaria",[["Peito de frango","1 kg"],["Patinho moído","1 kg"],["Filé de tilápia ou merluza","2 filés · 350 g"],["Sobrecoxa sem pele","4 unidades"]]],
  ["Ovos e frios",[["Ovos","2½ dúzias"],["Queijo muçarela","300 g"],["Queijo parmesão ralado","1 pacote pequeno"]]],
  ["Zero lactose",[["Iogurte natural desnatado zero lactose","4 potes"],["Requeijão zero lactose","1 copo"],["Leite zero lactose (para o pão de milho)","1 litro"]]],
- ["Mercearia",[["Arroz","conferir em casa"],["Lentilha","500 g"],["Sardinha em lata","3 latas"],["Aveia em flocos","250 g"],["Chia","150 g"],["Linhaça","150 g"],["Castanha-do-pará","100 g"],["Nozes","100 g"],["Farinha de arroz","500 g"],["Polvilho doce","500 g"],["Fubá","500 g"],["Goma de tapioca","500 g"],["Fermento químico","1 lata"],["Azeite extra virgem","1 garrafa"],["Café em pó (não solúvel)","conferir em casa"],["Páprica e cúrcuma","1 de cada"]]],
+ ["Mercearia",[["Arroz","conferir em casa"],["Feijão carioca","500 g"],["Bicarbonato de sódio","1 caixinha"],["Lentilha (para variar)","500 g"],["Sardinha em lata","3 latas"],["Aveia em flocos","250 g"],["Chia","150 g"],["Linhaça","150 g"],["Castanha-do-pará","100 g"],["Nozes","100 g"],["Farinha de arroz","500 g"],["Polvilho doce","500 g"],["Fubá","500 g"],["Goma de tapioca","500 g"],["Fermento químico","1 lata"],["Azeite extra virgem","1 garrafa"],["Café em pó (não solúvel)","conferir em casa"],["Páprica e cúrcuma","1 de cada"]]],
  ["Chás e suplemento",[["Leão Fases Mamãe Serena","1 caixa · 10 sachês"],["Chá de camomila com maracujá","1 caixa"],["Complexo Probiótico Oficial Farma","1 frasco · 60 cápsulas"],["Chlorella 500 mg (Unilife, Puravida) ou 400 mg (Tiaraju)","1 frasco"]]]
 ];
 const CK="valeria-compras";let ck={};try{ck=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){}
